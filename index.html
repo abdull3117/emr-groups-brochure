@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMR Groups · Six Products for East Africa</title>
+<meta name="claude:search" content="An animated company presentation of six fertiliser and soil products: Bio DAP, Bio Potash, organic and enriched compost, dolomite and gypsum granules. Each product has a slide and a film of how it is made and how it works in the soil. Navigate with arrow keys; brochures and a flip-book catalogue open inside.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+/* Layout: full-screen cinematic stage; one chapter at a time over a living generative farmland, photo layers on top. Single dark look by design. */
+:root{
+  --night:#07140f;      /* deep forest night */
+  --canopy:#0f2a1f;     /* panel green */
+  --emerald:#2f9e63;    /* growth */
+  --gold:#d9ac52;       /* harvest gold, EMR crest */
+  --gold-soft:#f0d79a;
+  --sky:#27b4e0;        /* Tanzania flag blue, used as a hairline */
+  --sun:#f3c63f;        /* flag yellow */
+  --ivory:#f4efe2;
+  --muted:#b9c2b4;
+  --soil:#6e4426;
+  --line:rgba(244,239,226,.16);
+  --glass:rgba(10,30,22,.58);
+  --display:"Marcellus","Cormorant Garamond",Georgia,serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--night);color:var(--ivory);font-family:var(--body);overflow:hidden;-webkit-font-smoothing:antialiased}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(3,10,7,.5) 100%)}
+
+/* stage + slides */
+#stage{position:fixed;inset:0;z-index:4}
+.slide{position:absolute;inset:0;display:flex;align-items:center;visibility:hidden;overflow:hidden}
+.slide.active{visibility:visible}
+.photo{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.photo.ok{opacity:1}
+.slide.active .photo.ok{animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,11,.82) 0%,rgba(5,16,11,.5) 45%,rgba(5,16,11,.06) 100%)}
+.shade.full{background:linear-gradient(180deg,rgba(5,16,11,.3),rgba(5,16,11,.8))}
+.inner{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;
+  padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));
+  padding-block:96px 104px;max-height:100%;overflow-y:auto;scrollbar-width:thin}
+
+/* type */
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:linear-gradient(90deg,var(--sky),var(--sun))}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6.4vw,92px);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.2vw,60px);line-height:1.06}
+h3{font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.gold{color:var(--gold)}
+.lead{font-size:clamp(16px,1.35vw,20px);line-height:1.6;color:var(--muted);max-width:62ch;margin:0}
+p{margin:0}
+.src{font-family:var(--mono);font-size:10.5px;color:rgba(185,194,180,.7);letter-spacing:.02em;line-height:1.6}
+.src a{color:inherit}
+.stack{display:flex;flex-direction:column;gap:22px}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:inline-block}
+
+/* cover */
+.cover .inner{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.crest{width:min(320px,62vw);height:auto;justify-self:center;filter:drop-shadow(0 28px 40px rgba(0,0,0,.55)) drop-shadow(0 0 60px rgba(217,172,82,.22));animation:crestFloat 7s ease-in-out infinite}
+@keyframes crestFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.crest{animation:none}}
+.presented{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--muted)}
+.presented b{color:var(--ivory);font-weight:600}
+.flagline{height:3px;width:120px;background:linear-gradient(90deg,#1eb53a,var(--sun),var(--sky))}
+
+/* grids & cards */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-width:0}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.55}
+.co{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-top:1px solid var(--line)}
+.co b{font-family:var(--display);font-size:22px;font-weight:400}
+.co span{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.values{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(217,172,82,.45);color:var(--gold-soft);padding:7px 14px;border-radius:999px}
+
+/* stats */
+.stat{border-left:1px solid var(--gold);padding:4px 0 4px 18px;min-width:0}
+.stat .n{font-family:var(--display);font-size:clamp(36px,4vw,58px);line-height:1;color:var(--ivory);font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.45em;color:var(--gold);margin-left:4px}
+.stat .n small.u{display:block;font-family:var(--body);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 0}
+.stat .l{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* chart */
+.chart{width:100%;height:auto}
+.chart text{fill:var(--muted);font-family:var(--mono);font-size:12px}
+.chart .v{fill:var(--ivory);font-size:14px}
+.chart .vu{fill:var(--muted);font-size:10px}
+
+/* crops */
+.crop{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:6px;background:rgba(7,20,15,.55);min-width:0}
+.crop i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.crop b{font-family:var(--display);font-weight:400;font-size:22px}
+.crop span{font-size:13.5px;color:var(--muted);line-height:1.45}
+
+/* booklet button */
+.booklet{display:flex;align-items:center;gap:26px;background:none;border:0;color:inherit;cursor:pointer;padding:0;text-align:left;font:inherit}
+.book3d{width:150px;height:200px;perspective:900px;flex:none}
+.book3d .bk{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(6deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);animation:bob 4s ease-in-out infinite}
+.booklet:hover .bk,.booklet:focus-visible .bk{transform:rotateY(-8deg) rotateX(2deg) scale(1.05)}
+@keyframes bob{50%{translate:0 -8px}}
+.bk .cov{position:absolute;inset:0;background:url(cat/p-01.jpg) center/cover;border-radius:2px 6px 6px 2px;box-shadow:inset 4px 0 8px rgba(0,0,0,.4),20px 24px 40px rgba(0,0,0,.55)}
+.bk .cov::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.28),transparent 40%);border-radius:inherit}
+.bk .pages{position:absolute;top:4px;bottom:4px;right:-10px;width:12px;background:repeating-linear-gradient(90deg,#efe8d6 0 1px,#cfc6ad 1px 2px);transform:rotateY(90deg) translateZ(-4px);transform-origin:left}
+.booklet .cta{display:flex;flex-direction:column;gap:8px}
+.booklet .cta b{font-family:var(--display);font-weight:400;font-size:28px}
+.booklet .cta span{color:var(--muted);font-size:14px}
+.booklet .cta em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--night);background:var(--gold);padding:9px 16px;border-radius:999px;align-self:flex-start;box-shadow:0 0 0 0 rgba(217,172,82,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(217,172,82,0)}}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.thumbs button{border:1px solid var(--line);padding:0;background:#000;border-radius:3px;overflow:hidden;cursor:pointer;aspect-ratio:3/2;transition:transform .35s,border-color .35s}
+.thumbs button:hover,.thumbs button:focus-visible{transform:translateY(-6px);border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+
+/* products */
+.prod .inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.bagwrap{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:420px}
+.bagwrap::before{content:"";position:absolute;bottom:2%;left:12%;right:12%;height:40px;background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%)}
+.bagwrap .halo{position:absolute;inset:6% 10%;border-radius:50%;background:radial-gradient(circle,rgba(217,172,82,.28),transparent 65%)}
+.bag{position:relative;max-height:62vh;width:auto;max-width:100%;border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.6);transform-origin:50% 100%}
+.alt{display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--gold-soft);padding:7px 12px;border-radius:3px;align-self:flex-start}
+.spec{width:100%;border-collapse:collapse;font-size:14px}
+.spec td{padding:9px 0;border-bottom:1px solid var(--line)}
+.spec td:last-child{text-align:right;font-family:var(--mono);color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.ticks li{font-size:14.5px;color:var(--muted);padding-left:22px;position:relative;line-height:1.5}
+.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--emerald)}
+.microbe{font-family:var(--mono);font-size:12px;color:var(--sky);letter-spacing:.06em}
+
+/* CSS bag for products without a photo */
+.cssbag{width:min(300px,70vw);aspect-ratio:3/4.3;border-radius:10px 10px 14px 14px;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;text-align:center;padding:9% 8%;gap:6%;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 4px)}
+.cssbag::before,.cssbag::after{content:"";position:absolute;left:0;right:0;height:7%}
+.cssbag::before{top:0}.cssbag::after{bottom:0}
+.cssbag .t{font-family:var(--body);font-weight:700;font-size:clamp(20px,2.2vw,30px);line-height:1;letter-spacing:.02em;margin-top:8%}
+.cssbag .s{font-size:11px;font-weight:600;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+.cssbag .win{width:62%;aspect-ratio:1;border-radius:50%;border:5px solid rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.cssbag .foot{margin-top:auto;font-size:10px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.cssbag .foot img{width:30px;height:30px;border-radius:50%}
+.cssbag .kg{position:absolute;right:9%;bottom:20%;font-weight:800;font-size:14px;padding:6px 9px;border-radius:6px}
+.bag-dolo{background-color:#f2c230;color:#0e5b2c}
+.bag-dolo::before,.bag-dolo::after{background:#11743a;border-bottom:3px solid #d32b2b}
+.bag-dolo::after{border-bottom:0;border-top:3px solid #d32b2b}
+.bag-dolo .s{background:#11743a;color:#fff}
+.bag-dolo .win{background:radial-gradient(circle at 35% 30%,#fff 0 6%,transparent 7%),radial-gradient(#e9e6dc 1.5px,#bdb8aa 2.5px,transparent 3px) 0 0/9px 9px,#d8d3c4}
+.bag-dolo .kg{background:#11743a;color:#fff}
+.bag-gyp{background-color:#0f6a37;color:#fff}
+.bag-gyp::before,.bag-gyp::after{background:#c8262b;border-bottom:3px solid #fff}
+.bag-gyp::after{border-bottom:0;border-top:3px solid #fff}
+.bag-gyp .s{background:#fff;color:#0f6a37}
+.bag-gyp .win{background:radial-gradient(#ffffff 1.5px,#dcdcdc 2.5px,transparent 3px) 0 0/8px 8px,#f3f3f0}
+.bag-gyp .kg{background:#c8262b;color:#fff}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.road::before{content:"";position:absolute;top:21px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--gold),var(--emerald),var(--sky))}
+.phase{padding-right:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.phase .dot{width:42px;height:42px;border-radius:50%;background:var(--night);border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--gold);position:relative}
+.phase b{font-family:var(--display);font-weight:400;font-size:22px}
+.phase em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:-6px}
+.phase span{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* closing */
+.close .inner{text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
+.close .lead{margin:0 auto}
+.addr{font-size:15px;color:var(--muted);line-height:1.7}
+
+/* chrome */
+.topbar{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.brand img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.chapter{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.nav{position:fixed;z-index:6;bottom:0;left:0;right:0;display:flex;align-items:center;gap:18px;
+  padding:0 max(24px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(7,20,15,.6);color:var(--ivory);cursor:pointer;font-size:18px;display:grid;place-items:center;backdrop-filter:blur(6px);transition:border-color .3s,background .3s}
+.nav button:hover,.nav button:focus-visible{border-color:var(--gold);background:rgba(217,172,82,.15)}
+.bar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden;border-radius:2px}
+.bar i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--sky),var(--gold))}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* flipbook */
+#cat{position:fixed;inset:0;z-index:20;background:rgba(3,9,6,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#cat .head{width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#cat .head b{font-family:var(--display);font-weight:400;font-size:22px}
+#cat .x{border:1px solid var(--line);background:none;color:var(--ivory);border-radius:999px;padding:9px 16px;cursor:pointer;font:500 13px var(--body);letter-spacing:.06em}
+.book{position:relative;perspective:2400px;--pw:min(42vw,calc((100vh - 190px) * .667));width:calc(var(--pw) * 2);height:calc(var(--pw) * 1.5)}
+.book .side{position:absolute;top:0;width:50%;height:100%;background:#0c1611 center/cover no-repeat;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.book .L{left:0;border-radius:4px 0 0 4px}
+.book .R{right:0;border-radius:0 4px 4px 0}
+.book .L::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.35),transparent 12%)}
+.book .R::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 12%)}
+.book .side.empty{background:transparent;box-shadow:none}
+.book .side.empty::after{display:none}
+.leaf{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;z-index:5}
+.leaf .f,.leaf .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0c1611 center/cover no-repeat}
+.leaf .b{transform:rotateY(180deg)}
+.leaf .f::after,.leaf .b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.08) 50%,rgba(0,0,0,.25));opacity:var(--sh,0)}
+.catnav{display:flex;align-items:center;gap:16px}
+.catnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ivory);cursor:pointer;font-size:18px}
+.catnav button:disabled{opacity:.3;cursor:default}
+.catnav span{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:110px;text-align:center}
+
+@media (max-width:900px){
+  body{overflow:hidden}
+  .inner{padding-block:84px 100px}
+  .cover .inner,.g2,.prod .inner{grid-template-columns:1fr;gap:28px}
+  .crest{width:180px;justify-self:start;order:-1}
+  .g3,.g4{grid-template-columns:1fr 1fr}
+  .g5{grid-template-columns:1fr 1fr}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .road{grid-template-columns:1fr 1fr;row-gap:28px}
+  .road::before{display:none}
+  .ticks{grid-template-columns:1fr}
+  .bagwrap{min-height:0}
+  .bag{max-height:46vh}
+  .book{--pw:min(88vw,calc((100vh - 190px) * .667));width:var(--pw)}
+  .book .side,.leaf{width:100%}
+  .book .L{display:none}
+  .book .R{border-radius:4px}
+  .booklet{flex-direction:column;align-items:flex-start}
+  .brand span{display:none}
+}
+@media (max-width:480px){.g3,.g4,.g5{grid-template-columns:1fr}}
+
+
+
+/* crop programme cards */
+.cropx{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:6px;background:rgba(7,20,15,.62);min-width:0}
+.cropx i{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cropx b{font-family:var(--display);font-weight:400;font-size:24px}
+.cropx .big{font-family:var(--display);font-size:22px;color:var(--ivory);line-height:1.15}
+.cropx .big small{display:block;font-family:var(--body);font-size:12px;color:var(--muted);margin-top:4px}
+.cropx p{font-size:13.5px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:10px}
+.cropx p em{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+.cropx p.emr{color:var(--gold-soft)}
+.cropx p.emr em{color:var(--gold)}
+
+/* replacement table + calculator */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:rgba(7,20,15,.6)}
+.rep{width:100%;border-collapse:collapse;font-size:14px;min-width:820px}
+.rep th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.rep th small{color:var(--muted);text-transform:none;letter-spacing:0}
+.rep td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);line-height:1.5}
+.rep td:first-child{color:var(--ivory);white-space:nowrap}
+.rep td:nth-child(4){color:var(--gold-soft);font-weight:600}
+.rep td small{color:rgba(185,194,180,.7)}
+.rep b{font-family:var(--display);font-weight:400;font-size:17px}
+.calc{display:flex;flex-direction:column;gap:12px}
+.calc label{display:flex;justify-content:space-between;font-size:14px;color:var(--ivory);margin-top:6px}
+.calc label b{font-family:var(--mono);color:var(--gold)}
+.calc input[type=range]{width:100%;accent-color:#d9ac52}
+.calc .out{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.calc .out div{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:10px}
+.calc .out span{font-size:12.5px;color:var(--muted)}
+.calc .out b{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.2vw,30px);font-variant-numeric:tabular-nums}
+.calc .out .tot{grid-column:1/-1}
+.calc .out .tot b{color:var(--gold);font-size:clamp(28px,3vw,40px)}
+
+/* how-it-works explainer */
+.howbtn{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;cursor:pointer;border:1px solid rgba(39,180,224,.55);background:rgba(39,180,224,.1);color:var(--ivory);padding:10px 18px 10px 10px;border-radius:999px;font:600 14px var(--body);letter-spacing:.02em;transition:background .3s,border-color .3s}
+.howbtn:hover,.howbtn:focus-visible{background:rgba(39,180,224,.22);border-color:var(--sky)}
+.howbtn i{width:30px;height:30px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;color:var(--night);font-size:12px;box-shadow:0 0 0 0 rgba(39,180,224,.6);animation:pulseb 2.2s infinite}
+@keyframes pulseb{70%{box-shadow:0 0 0 12px rgba(39,180,224,0)}}
+#how{position:fixed;inset:0;z-index:21;background:rgba(3,9,6,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#how .head{width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#how .head b{font-family:var(--display);font-weight:400;font-size:clamp(18px,2vw,24px)}
+#how .x{border:1px solid var(--line);background:none;color:var(--ivory);border-radius:999px;padding:9px 16px;cursor:pointer;font:500 13px var(--body)}
+.howstage{position:relative;width:min(1200px,100%,calc((100vh - 230px) * 16 / 9));aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.howstage canvas{width:100%;height:100%;display:block}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;background:linear-gradient(0deg,rgba(4,12,8,.92),rgba(4,12,8,0));display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.cap small{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
+.cap b{font-family:var(--display);font-weight:400;font-size:clamp(17px,2vw,26px)}
+.cap span{font-size:clamp(12px,1.1vw,15px);color:var(--muted);max-width:80ch;line-height:1.5}
+.steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.steps button{border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:8px 14px;cursor:pointer;font:500 12.5px var(--body);position:relative;overflow:hidden}
+.steps button.on{color:var(--night);background:var(--gold);border-color:var(--gold)}
+.steps .pp{color:var(--ivory)}
+.rep.tight td{padding:9px 14px;line-height:1.4}
+.rep.tight th{padding:10px 14px}
+.calc .src{font-size:10px;line-height:1.5}
+.calc input[type=range]{margin:0}
+/* bio-fertiliser range */
+.biocard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-top:3px solid rgb(var(--bc));border-radius:6px;background:var(--glass);backdrop-filter:blur(10px);min-width:0;transition:transform .35s,border-color .35s}
+.biocard:hover,.biocard:focus-visible{transform:translateY(-6px);border-color:rgb(var(--bc))}
+.biocard i{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--bc))}
+.biocard b{font-family:var(--display);font-weight:400;font-size:clamp(19px,1.7vw,24px);line-height:1.15}
+.biocard span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.biofacts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.biofacts div{border-left:1px solid var(--gold);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:4px}
+.biofacts b{font-family:var(--display);font-weight:400;font-size:clamp(20px,2vw,28px)}
+.biofacts span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.orbwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.orbwrap .halo{position:absolute;inset:-6% 0 12%;border-radius:50%;background:radial-gradient(circle,rgba(217,172,82,.22),transparent 65%)}
+.bioorb{position:relative;width:min(440px,100%);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 10px rgba(20,30,24,.85),0 0 0 12px rgba(217,172,82,.55),0 40px 80px rgba(0,0,0,.6)}
+.sci{position:relative;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--sky);text-align:center;font-style:italic}
+.biotag{font-family:var(--display);font-size:clamp(20px,2vw,28px);color:rgb(var(--bc));line-height:1.25}
+.bio h2{font-size:clamp(34px,4.4vw,64px)}
+.mini{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.howuse{font-size:14px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+.howuse b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+@media (max-width:900px){.g5 .biocard{min-width:0}.biofacts{grid-template-columns:1fr}.bioorb{width:min(260px,70vw)}}
+#labpop{position:fixed;inset:0;z-index:22;background:rgba(3,9,6,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#labpop .head{width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#labpop .head b{font-family:var(--display);font-weight:400;font-size:clamp(18px,2vw,24px)}
+#labpop .x{border:1px solid var(--line);background:none;color:var(--ivory);border-radius:999px;padding:9px 16px;cursor:pointer;font:500 13px var(--body)}
+.lpstage{background:#000}
+.lpstage video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.lpstage video.fade{opacity:0}
+.lpstage .cap{padding-bottom:34px}
+.lpbar{position:absolute;left:22px;right:22px;bottom:24px;height:2px;background:rgba(244,239,226,.18)}
+.lpbar i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--sky),var(--gold))}
+.lpcredit{position:absolute;right:16px;top:12px;font-family:var(--mono);font-size:10px;color:rgba(244,239,226,.75);background:rgba(0,0,0,.4);padding:4px 8px;border-radius:3px}
+.labbtn i{font-style:normal;margin-right:6px}
+/* lab to field */
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.labbtn{cursor:pointer;border:1px solid rgba(217,172,82,.5);background:rgba(217,172,82,.08);color:var(--gold-soft);padding:12px 18px;border-radius:999px;font:600 14px var(--body);transition:background .3s,border-color .3s}
+.labbtn:hover,.labbtn:focus-visible{background:rgba(217,172,82,.2);border-color:var(--gold)}
+.labhead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.labgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+.labfilm{position:relative;margin:0;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55);background:#000;aspect-ratio:16/9}
+.labfilm video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s ease}
+.labfilm video.fade{opacity:0}
+.labfilm::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(4,12,8,.85),rgba(4,12,8,0) 38%),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45))}
+.labcap{position:absolute;left:20px;bottom:44px;z-index:2;display:flex;flex-direction:column;gap:4px}
+.labcap small{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
+.labcap b{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,34px)}
+.labbar{position:absolute;left:20px;right:20px;bottom:30px;height:2px;background:rgba(244,239,226,.18);z-index:2}
+.labbar i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--sky),var(--gold))}
+.labfilm figcaption{position:absolute;left:20px;right:20px;bottom:9px;z-index:2;font-family:var(--mono);font-size:10px;color:rgba(185,194,180,.75)}
+.labsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:ls}
+.labsteps li{counter-increment:ls;cursor:pointer;padding:10px 12px 10px 48px;border-radius:6px;position:relative;border:1px solid transparent;transition:background .35s,border-color .35s}
+.labsteps li::before{content:counter(ls,decimal-leading-zero);position:absolute;left:12px;top:11px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.labsteps li b{font-family:var(--display);font-weight:400;font-size:19px;display:block}
+.labsteps li span{display:block;font-size:13.5px;line-height:1.5;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .5s ease,margin .5s}
+.labsteps li.on{background:var(--glass);border-color:rgba(217,172,82,.45)}
+.labsteps li.on::before{color:var(--gold)}
+.labsteps li.on span{max-height:120px;opacity:1;margin-top:4px}
+.labsteps li:hover b{color:var(--gold-soft)}
+.labrefs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.labrefs .refl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.labrefs a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ivory);font-size:13px;font-weight:600;border:1px solid var(--line);background:rgba(7,20,15,.55);padding:8px 14px 8px 34px;border-radius:6px;position:relative;transition:border-color .3s}
+.labrefs a::before{content:"▶";position:absolute;left:12px;top:50%;translate:0 -50%;font-size:10px;color:#ff4d4d}
+.labrefs a small{font-weight:400;font-size:11px;color:var(--muted)}
+.labrefs a:hover,.labrefs a:focus-visible{border-color:var(--gold)}
+@media (max-width:900px){.labhead,.labgrid{grid-template-columns:1fr;gap:18px}.labcap{bottom:62px}.labcap b{font-size:20px}.labbar{bottom:50px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* six-product deck additions */
+.film .inner{display:flex;flex-direction:column;gap:18px;padding-block:84px 96px}
+.filmhead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.filmhead h2{font-size:clamp(28px,3.4vw,48px)}
+.filmwrap{position:relative;align-self:center;width:min(100%,calc((100vh - 330px) * 16 / 9));aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid rgba(217,172,82,.35);box-shadow:0 40px 90px rgba(0,0,0,.65);background:#000}
+.filmwrap video{width:100%;height:100%;display:block;object-fit:cover}
+.filmwrap .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25);border:0;cursor:pointer;color:var(--ivory);opacity:0;transition:opacity .3s}
+.filmwrap.paused .play{opacity:1}
+.filmwrap .play i{width:86px;height:86px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-style:normal;font-size:28px;box-shadow:0 0 0 12px rgba(217,172,82,.25)}
+.filmbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15)}
+.filmbar i{display:block;height:100%;width:0;background:var(--gold)}
+.filmctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.filmctl button{border:1px solid var(--line);background:rgba(7,20,15,.6);color:var(--muted);border-radius:999px;padding:8px 14px;cursor:pointer;font:500 12.5px var(--body)}
+.filmctl button.on{color:var(--night);background:var(--gold);border-color:var(--gold)}
+.filmctl .sep{width:1px;height:22px;background:var(--line);margin:0 6px}
+.filmctl .ghost{color:var(--ivory);border-color:rgba(39,180,224,.55)}
+.sheetbtn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(217,172,82,.5);background:rgba(217,172,82,.1);color:var(--ivory);padding:10px 18px;border-radius:999px;cursor:pointer;font:500 14px var(--body)}
+.sheetbtn:hover{background:rgba(217,172,82,.22)}
+.filmbtn{display:inline-flex;align-items:center;gap:12px;border:0;background:var(--gold);color:var(--night);padding:10px 20px 10px 10px;border-radius:999px;cursor:pointer;font:600 14px var(--body)}
+.filmbtn i{width:30px;height:30px;border-radius:50%;background:var(--night);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:12px}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.six button{border:1px solid var(--line);background:var(--glass);border-radius:8px;padding:0 0 14px;cursor:pointer;color:inherit;text-align:left;overflow:hidden;transition:transform .4s,border-color .4s;font:inherit}
+.six button:hover,.six button:focus-visible{transform:translateY(-8px);border-color:var(--gold)}
+.six img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.six b{display:block;font-family:var(--display);font-weight:400;font-size:19px;padding:12px 14px 2px}
+.six span{display:block;font-size:12.5px;color:var(--muted);padding:0 14px}
+.six em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:10px 14px 0}
+.sheets{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.sheets button{border:1px solid var(--line);padding:0;background:#fff;border-radius:4px;overflow:hidden;cursor:pointer;aspect-ratio:210/297;transition:transform .4s,border-color .4s;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.sheets button:hover,.sheets button:focus-visible{transform:translateY(-8px) rotate(-1deg);border-color:var(--gold)}
+.sheets img{width:100%;height:100%;object-fit:cover;display:block}
+.prog6{width:100%;border-collapse:collapse;font-size:14px}
+.prog6 th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;text-align:center;padding:10px 6px;border-bottom:1px solid var(--gold)}
+.prog6 th:first-child,.prog6 td:first-child{text-align:left}
+.prog6 td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog6 td:first-child{color:var(--ivory);font-family:var(--display);font-size:18px}
+.prog6 td b{color:var(--gold-soft);font-weight:600}
+#sheetpop{position:fixed;inset:0;z-index:22;background:rgba(3,9,6,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#sheetpop .head{width:100%;max-width:1100px;display:flex;justify-content:space-between;align-items:center}
+#sheetpop .head b{font-family:var(--display);font-weight:400;font-size:22px}
+#sheetpop .x{border:1px solid var(--line);background:none;color:var(--ivory);border-radius:999px;padding:9px 16px;cursor:pointer;font:500 13px var(--body)}
+#sheetpop img{max-height:calc(100vh - 110px);max-width:100%;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.7);background:#fff}
+@media (max-width:900px){.filmhead{grid-template-columns:1fr;gap:12px}.six,.sheets{grid-template-columns:repeat(3,1fr)}.filmwrap{width:100%}}
+@media print{.nav,.topbar{display:none}}
+</style>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand"><img src="img/logo3d.png" alt=""><span>EMR Groups · Nile Fertilizers Limited</span></div>
+  <div class="chapter" id="chapter">Cover</div>
+</header>
+
+<main id="stage">
+<section class="slide cover" data-title="Cover">
+  <div class="shade"></div>
+  <div class="inner">
+    <div class="stack">
+      <div class="eyebrow a">EMR Groups · Company presentation</div>
+      <h1><span class="mask"><span>Six products,</span></span><span class="mask"><span class="gold">one healthier soil</span></span><span class="mask"><span>for East Africa</span></span></h1>
+      <p class="lead a">Bio DAP, Bio Potash, Organic Compost, Enriched Compost, Dolomite and Gypsum granules: how each one is made, and how it works in the soil, shown on film. Built for the soils and crops of Kenya, Uganda, Tanzania, Rwanda, Burundi and Ethiopia.</p>
+      <div class="flagline a"></div>
+      <div class="presented a"><span>Presented by <b>EMR Groups, India</b></span><span>with <b>Nile Fertilizers Limited</b>, our East Africa partner</span><span>December 2026</span></div>
+    </div>
+    <img class="crest a" src="img/logo3d.png" alt="EMR Groups, EMR Raja crest, since 1970">
+  </div>
+</section>
+
+<section class="slide" data-title="About EMR Groups">
+  <div class="photo" data-src="img/tz-aerial.jpg"></div><div class="shade"></div>
+  <div class="inner g2">
+    <div class="stack">
+      <div class="eyebrow a">About us</div>
+      <h2><span class="mask"><span>Rooted in trust</span></span><span class="mask"><span class="gold">since 1970</span></span></h2>
+      <p class="lead a">EMR Groups is a family of agro-input companies from Orathur Village, Villupuram, Tamil Nadu, India. For more than five decades the group has manufactured granulated fertilizers, organic manures and soil conditioners under the <b>EMR Raja</b> and <b>Raja Brand</b> names, serving farmers, communities and the nation.</p>
+      <div class="values a"><span class="chip">Trust</span><span class="chip">Quality</span><span class="chip">Commitment</span><span class="chip">Sustainability</span><span class="chip">Growth</span></div>
+      <div class="card a" style="margin-top:6px">
+        <h3>With <span class="gold">Nile Fertilizers Limited</span></h3>
+        <p>Our partner in East Africa, bringing EMR's bio-organic technology to farmers across East Africa through local distribution, registration and field support.</p>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow a" style="margin-bottom:12px">Our group companies</div>
+      <div class="co a"><b>Raja Agro Industries</b><span>Granulated NPK · organic manures · manufacturing</span></div>
+      <div class="co a"><b>EMR Agro Traders</b><span>Organic and bio-organic manures · marketing</span></div>
+      <div class="co a"><b>EMR Fertilizers</b><span>Fertilizer supply</span></div>
+      <div class="co a"><b>EMR Agro Industries</b><span>Soil conditioners · CMS granules</span></div>
+      <div class="co a"><b>MYM Agro Industries</b><span>Agro inputs</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Six products">
+  <div class="shade full"></div>
+  <div class="inner stack" style="gap:30px">
+    <div class="g2" style="align-items:end">
+      <div class="stack">
+        <div class="eyebrow a">Our portfolio for East Africa</div>
+        <h2><span class="mask"><span>Six products,</span></span><span class="mask"><span class="gold">each with its film</span></span></h2>
+        <p class="lead a">Two bio-fertilisers that replace imported DAP and MOP, two organic soil builders, and two mineral soil conditioners. Tap a product to open it.</p>
+      </div>
+      <button class="booklet a" id="openCat" aria-label="Open the EMR Groups product catalogue">
+        <div class="book3d"><div class="bk"><div class="cov"></div><div class="pages"></div></div></div>
+        <div class="cta"><b>Product catalogue</b><span>14 pages · tap the booklet to open</span><em>Open catalogue</em></div>
+      </button>
+    </div>
+    <div class="six a"><button data-go="biodap"><img src="img/bag3d-biodap.jpg" alt=""><em>DAP alternative</em><b>Bio DAP with PSB</b><span>PSB · Phosphate Solubilising Bacteria</span></button><button data-go="biopotash"><img src="img/bag3d-potash.jpg" alt=""><em>MOP alternative</em><b>Bio Potash with KMB</b><span>KMB · Potash Mobilising Bacteria</span></button><button data-go="compost"><img src="img/bag3d-compost.jpg" alt=""><em>Soil carbon</em><b>Organic Compost</b><span>100% organic · hot-composted · screened</span></button><button data-go="ecompost"><img src="img/bag3d-ecompost.jpg" alt=""><em>Bio-stimulant</em><b>Enriched Compost Seaweed + Humic</b><span>2 in 1 · Seaweed Gel + Humic Acid</span></button><button data-go="dolomite"><img src="img/bag3d-dolomite.jpg" alt=""><em>Lime alternative</em><b>Dolomite Granules</b><span>CaMg(CO₃)₂ · Ca + Mg soil conditioner</span></button><button data-go="gypsum"><img src="img/bag3d-gypsum.jpg" alt=""><em>Calcium + sulphur</em><b>Gypsum Granules</b><span>CaSO₄·2H₂O · Ca + S soil amendment</span></button></div>
+    <div id="thumbs" hidden></div>
+  </div>
+</section>
+
+<section class="slide prod" data-title="Bio DAP with PSB" id="p-biodap">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="bagwrap a"><div class="halo"></div><img class="bag" src="img/bag3d-biodap.jpg" alt="Bio DAP with PSB 50 kg bag"></div>
+    <div class="stack" style="gap:18px">
+      <div class="eyebrow a">Product 1 · Phosphorus</div>
+      <span class="alt a">DAP alternative</span>
+      <h2><span class="mask"><span>Bio DAP</span></span><span class="mask"><span class="gold">with PSB</span></span></h2>
+      <p class="lead a">Bio Organic Direct Available Phosphorus. A phosphorus-rich organic granule with live phosphate solubilising bacteria that release phosphorus already locked in the soil.</p>
+      <div class="btnrow a"><button class="filmbtn" data-film="biodap"><i>▶</i>Watch the film</button><button class="howbtn" data-how="P"><i>▶</i>Live soil animation</button><button class="sheetbtn" data-sheet="biodap">Brochure</button></div>
+      <ul class="ticks a"><li>Strong root development</li><li>Better flowering and fruiting</li><li>Frees locked soil phosphorus</li><li>Builds soil microbial life</li></ul>
+      <table class="spec a"><tr><td>Total phosphorus (P₂O₅)</td><td>min 20%</td></tr><tr><td>Total organic carbon</td><td>min 12%</td></tr><tr><td>PSB count</td><td>min 5 × 10⁷ / g</td></tr><tr><td>Dose, field crops</td><td>2 – 3 bags / acre</td></tr><tr><td>Pack</td><td>50 kg</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="slide film" data-title="Bio DAP with PSB · film" id="f-biodap">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="filmhead">
+      <div class="stack" style="gap:10px"><div class="eyebrow a">Film · Product 1</div>
+      <h2><span class="mask"><span>Bio DAP <span class="gold">with PSB</span> at work</span></span></h2></div>
+      <p class="lead a" style="font-size:16px">From the lab culture to the factory line and into the root zone. The film plays on its own; tap a chapter to jump.</p>
+    </div>
+    <div class="filmwrap a paused"><video data-src="films/biodap.mp4" poster="films/biodap-poster.jpg" muted playsinline preload="none"></video><button class="play" aria-label="Play film"><i>▶</i></button><div class="filmbar"><i></i></div></div>
+    <div class="filmctl a"><button data-t="0">Intro</button><button data-t="4.5">In the lab</button><button data-t="24.38">How it is made</button><button data-t="47.379999999999995">How it works in the soil</button><button data-t="74.38">Benefits</button><span class="sep"></span><button class="ghost" data-how="P">Live soil animation</button><button class="ghost" data-sheet="biodap">Brochure</button></div>
+  </div>
+</section>
+
+<section class="slide prod" data-title="Bio Potash with KMB" id="p-biopotash">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="bagwrap a"><div class="halo"></div><img class="bag" src="img/bag3d-potash.jpg" alt="Bio Potash with KMB 50 kg bag"></div>
+    <div class="stack" style="gap:18px">
+      <div class="eyebrow a">Product 2 · Potassium</div>
+      <span class="alt a">MOP alternative</span>
+      <h2><span class="mask"><span>Bio Potash</span></span><span class="mask"><span class="gold">with KMB</span></span></h2>
+      <p class="lead a">Granulated potash recovered from sugar-industry molasses, with live potash mobilising bacteria that free potassium held in soil minerals. A renewable replacement for imported MOP.</p>
+      <div class="btnrow a"><button class="filmbtn" data-film="biopotash"><i>▶</i>Watch the film</button><button class="howbtn" data-how="K"><i>▶</i>Live soil animation</button><button class="sheetbtn" data-sheet="biopotash">Brochure</button></div>
+      <ul class="ticks a"><li>Better grain and fruit filling</li><li>Improves drought tolerance</li><li>Raises sugar and oil content</li><li>Chloride-free for sensitive crops</li></ul>
+      <table class="spec a"><tr><td>Water-soluble potash (K₂O)</td><td>14.5%</td></tr><tr><td>Moisture</td><td>max 5%</td></tr><tr><td>KMB count</td><td>min 5 × 10⁷ / g</td></tr><tr><td>Dose, field crops</td><td>2 – 3 bags / acre</td></tr><tr><td>Pack</td><td>50 kg</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="slide film" data-title="Bio Potash with KMB · film" id="f-biopotash">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="filmhead">
+      <div class="stack" style="gap:10px"><div class="eyebrow a">Film · Product 2</div>
+      <h2><span class="mask"><span>Bio Potash <span class="gold">with KMB</span> at work</span></span></h2></div>
+      <p class="lead a" style="font-size:16px">From the lab culture to the factory line and into the root zone. The film plays on its own; tap a chapter to jump.</p>
+    </div>
+    <div class="filmwrap a paused"><video data-src="films/biopotash.mp4" poster="films/biopotash-poster.jpg" muted playsinline preload="none"></video><button class="play" aria-label="Play film"><i>▶</i></button><div class="filmbar"><i></i></div></div>
+    <div class="filmctl a"><button data-t="0">Intro</button><button data-t="4.5">In the lab</button><button data-t="24.38">How it is made</button><button data-t="47.379999999999995">How it works in the soil</button><button data-t="74.38">Benefits</button><span class="sep"></span><button class="ghost" data-how="K">Live soil animation</button><button class="ghost" data-sheet="biopotash">Brochure</button></div>
+  </div>
+</section>
+
+<section class="slide prod" data-title="Organic Compost" id="p-compost">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="bagwrap a"><div class="halo"></div><img class="bag" src="img/bag3d-compost.jpg" alt="Organic Compost 50 kg bag"></div>
+    <div class="stack" style="gap:18px">
+      <div class="eyebrow a">Product 3 · Organic matter</div>
+      <span class="alt a">Soil carbon</span>
+      <h2><span class="mask"><span>Organic</span></span><span class="mask"><span class="gold">Compost</span></span></h2>
+      <p class="lead a">Fully decomposed, matured and screened compost from press mud, crop residues and farmyard manure. It returns organic carbon to tired soils and feeds the soil life that keeps crops healthy.</p>
+      <div class="btnrow a"><button class="filmbtn" data-film="compost"><i>▶</i>Watch the film</button><button class="howbtn" data-how="O"><i>▶</i>Live soil animation</button><button class="sheetbtn" data-sheet="compost">Brochure</button></div>
+      <ul class="ticks a"><li>Builds soil carbon and humus</li><li>Holds water and air</li><li>Feeds microbes and earthworms</li><li>Slow release of N, P, K</li></ul>
+      <table class="spec a"><tr><td>Total organic carbon</td><td>min 12%</td></tr><tr><td>C:N ratio</td><td>< 20 : 1</td></tr><tr><td>pH (5% solution)</td><td>6.5 – 7.5</td></tr><tr><td>Dose, field crops</td><td>10 – 15 bags / acre</td></tr><tr><td>Pack</td><td>50 kg</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="slide film" data-title="Organic Compost · film" id="f-compost">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="filmhead">
+      <div class="stack" style="gap:10px"><div class="eyebrow a">Film · Product 3</div>
+      <h2><span class="mask"><span>Organic <span class="gold">Compost</span> at work</span></span></h2></div>
+      <p class="lead a" style="font-size:16px">From raw material to the finished granule, then what it does in the soil. The film plays on its own; tap a chapter to jump.</p>
+    </div>
+    <div class="filmwrap a paused"><video data-src="films/compost.mp4" poster="films/compost-poster.jpg" muted playsinline preload="none"></video><button class="play" aria-label="Play film"><i>▶</i></button><div class="filmbar"><i></i></div></div>
+    <div class="filmctl a"><button data-t="0">Intro</button><button data-t="4.5">How it is made</button><button data-t="27.5">How it works in the soil</button><button data-t="54.5">Benefits</button><span class="sep"></span><button class="ghost" data-how="O">Live soil animation</button><button class="ghost" data-sheet="compost">Brochure</button></div>
+  </div>
+</section>
+
+<section class="slide prod" data-title="Enriched Compost Seaweed + Humic" id="p-ecompost">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="bagwrap a"><div class="halo"></div><img class="bag" src="img/bag3d-ecompost.jpg" alt="Enriched Compost Seaweed + Humic 50 kg bag"></div>
+    <div class="stack" style="gap:18px">
+      <div class="eyebrow a">Product 4 · Organic + bio-stimulant</div>
+      <span class="alt a">Bio-stimulant</span>
+      <h2><span class="mask"><span>Enriched Compost</span></span><span class="mask"><span class="gold">Seaweed + Humic</span></span></h2>
+      <p class="lead a">Our matured compost enriched with seaweed gel and humic acid. Seaweed supplies natural growth hormones and trace elements; humic acid holds nutrients right at the roots.</p>
+      <div class="btnrow a"><button class="filmbtn" data-film="ecompost"><i>▶</i>Watch the film</button><button class="howbtn" data-how="E"><i>▶</i>Live soil animation</button><button class="sheetbtn" data-sheet="ecompost">Brochure</button></div>
+      <ul class="ticks a"><li>Faster white root growth</li><li>More flowers and fruit set</li><li>Tolerates drought, heat, salt</li><li>Greener, stronger crops</li></ul>
+      <table class="spec a"><tr><td>Total organic carbon</td><td>min 14%</td></tr><tr><td>Humic acid</td><td>min 2%</td></tr><tr><td>Seaweed extract</td><td>min 1%</td></tr><tr><td>Dose, field crops</td><td>5 – 8 bags / acre</td></tr><tr><td>Pack</td><td>50 kg</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="slide film" data-title="Enriched Compost Seaweed + Humic · film" id="f-ecompost">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="filmhead">
+      <div class="stack" style="gap:10px"><div class="eyebrow a">Film · Product 4</div>
+      <h2><span class="mask"><span>Enriched Compost <span class="gold">Seaweed + Humic</span> at work</span></span></h2></div>
+      <p class="lead a" style="font-size:16px">From raw material to the finished granule, then what it does in the soil. The film plays on its own; tap a chapter to jump.</p>
+    </div>
+    <div class="filmwrap a paused"><video data-src="films/ecompost.mp4" poster="films/ecompost-poster.jpg" muted playsinline preload="none"></video><button class="play" aria-label="Play film"><i>▶</i></button><div class="filmbar"><i></i></div></div>
+    <div class="filmctl a"><button data-t="0">Intro</button><button data-t="4.5">How it is made</button><button data-t="27.5">How it works in the soil</button><button data-t="54.5">Benefits</button><span class="sep"></span><button class="ghost" data-how="E">Live soil animation</button><button class="ghost" data-sheet="ecompost">Brochure</button></div>
+  </div>
+</section>
+
+<section class="slide prod" data-title="Dolomite Granules" id="p-dolomite">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="bagwrap a"><div class="halo"></div><img class="bag" src="img/bag3d-dolomite.jpg" alt="Dolomite Granules 50 kg bag"></div>
+    <div class="stack" style="gap:18px">
+      <div class="eyebrow a">Product 5 · Calcium and magnesium</div>
+      <span class="alt a">Lime alternative</span>
+      <h2><span class="mask"><span>Dolomite</span></span><span class="mask"><span class="gold">Granules</span></span></h2>
+      <p class="lead a">Granulated calcium magnesium carbonate that corrects soil acidity, lowers toxic aluminium and supplies calcium and magnesium. Granules spread evenly without the dust of powdered lime.</p>
+      <div class="btnrow a"><button class="filmbtn" data-film="dolomite"><i>▶</i>Watch the film</button><button class="howbtn" data-how="D"><i>▶</i>Live soil animation</button><button class="sheetbtn" data-sheet="dolomite">Brochure</button></div>
+      <ul class="ticks a"><li>Raises pH of acid soils</li><li>Supplies calcium and magnesium</li><li>Unlocks phosphorus in acid soils</li><li>Dust-free, easy to apply</li></ul>
+      <table class="spec a"><tr><td>Calcium (as CaO)</td><td>28 – 32%</td></tr><tr><td>Magnesium (as MgO)</td><td>min 17%</td></tr><tr><td>Neutralising value</td><td>min 100%</td></tr><tr><td>Dose, field crops</td><td>4 – 6 bags / acre</td></tr><tr><td>Pack</td><td>50 kg</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="slide film" data-title="Dolomite Granules · film" id="f-dolomite">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="filmhead">
+      <div class="stack" style="gap:10px"><div class="eyebrow a">Film · Product 5</div>
+      <h2><span class="mask"><span>Dolomite <span class="gold">Granules</span> at work</span></span></h2></div>
+      <p class="lead a" style="font-size:16px">From raw material to the finished granule, then what it does in the soil. The film plays on its own; tap a chapter to jump.</p>
+    </div>
+    <div class="filmwrap a paused"><video data-src="films/dolomite.mp4" poster="films/dolomite-poster.jpg" muted playsinline preload="none"></video><button class="play" aria-label="Play film"><i>▶</i></button><div class="filmbar"><i></i></div></div>
+    <div class="filmctl a"><button data-t="0">Intro</button><button data-t="4.5">How it is made</button><button data-t="27.5">How it works in the soil</button><button data-t="54.5">Benefits</button><span class="sep"></span><button class="ghost" data-how="D">Live soil animation</button><button class="ghost" data-sheet="dolomite">Brochure</button></div>
+  </div>
+</section>
+
+<section class="slide prod" data-title="Gypsum Granules" id="p-gypsum">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="bagwrap a"><div class="halo"></div><img class="bag" src="img/bag3d-gypsum.jpg" alt="Gypsum Granules 50 kg bag"></div>
+    <div class="stack" style="gap:18px">
+      <div class="eyebrow a">Product 6 · Calcium and sulphur</div>
+      <span class="alt a">Calcium + sulphur</span>
+      <h2><span class="mask"><span>Gypsum</span></span><span class="mask"><span class="gold">Granules</span></span></h2>
+      <p class="lead a">Granulated calcium sulphate that feeds calcium and sulphur without changing soil pH, fills groundnut pods, lifts oil content and reclaims sodic, crusting soils.</p>
+      <div class="btnrow a"><button class="filmbtn" data-film="gypsum"><i>▶</i>Watch the film</button><button class="howbtn" data-how="G"><i>▶</i>Live soil animation</button><button class="sheetbtn" data-sheet="gypsum">Brochure</button></div>
+      <ul class="ticks a"><li>Better groundnut pod filling</li><li>Higher oil in oilseeds</li><li>Reclaims sodic soils</li><li>Improves water infiltration</li></ul>
+      <table class="spec a"><tr><td>Calcium sulphate</td><td>min 75%</td></tr><tr><td>Sulphur (as S)</td><td>min 13%</td></tr><tr><td>Calcium (as Ca)</td><td>min 17%</td></tr><tr><td>Dose, groundnut</td><td>4 – 8 bags / acre</td></tr><tr><td>Pack</td><td>50 kg</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="slide film" data-title="Gypsum Granules · film" id="f-gypsum">
+  <div class="shade full"></div>
+  <div class="inner">
+    <div class="filmhead">
+      <div class="stack" style="gap:10px"><div class="eyebrow a">Film · Product 6</div>
+      <h2><span class="mask"><span>Gypsum <span class="gold">Granules</span> at work</span></span></h2></div>
+      <p class="lead a" style="font-size:16px">From raw material to the finished granule, then what it does in the soil. The film plays on its own; tap a chapter to jump.</p>
+    </div>
+    <div class="filmwrap a paused"><video data-src="films/gypsum.mp4" poster="films/gypsum-poster.jpg" muted playsinline preload="none"></video><button class="play" aria-label="Play film"><i>▶</i></button><div class="filmbar"><i></i></div></div>
+    <div class="filmctl a"><button data-t="0">Intro</button><button data-t="4.5">How it is made</button><button data-t="27.5">How it works in the soil</button><button data-t="54.5">Benefits</button><span class="sep"></span><button class="ghost" data-how="G">Live soil animation</button><button class="ghost" data-sheet="gypsum">Brochure</button></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Programme by crop">
+  <div class="shade full"></div>
+  <div class="inner stack" style="gap:26px">
+    <div class="g2" style="align-items:end">
+      <div class="stack"><div class="eyebrow a">Working together</div>
+      <h2><span class="mask"><span>One programme,</span></span><span class="mask"><span class="gold">crop by crop</span></span></h2></div>
+      <p class="lead a">Compost builds the soil, Dolomite or Gypsum fix its chemistry, and Bio DAP and Bio Potash feed phosphorus and potassium. Typical doses in 50 kg bags per acre, to be fine-tuned with soil tests.</p>
+    </div>
+    <table class="prog6 a"><tr><th>Crop</th><th>Bio DAP</th><th>Bio Potash</th><th>Organic Compost</th><th>Enriched Compost</th><th>Dolomite</th><th>Gypsum</th></tr><tr><td>Maize</td><td>2–3</td><td>2–3</td><td>10–15</td><td>5–8</td><td>4–6</td><td>—</td></tr><tr><td>Paddy</td><td>2–3</td><td>2–3</td><td>10–15</td><td>5–8</td><td>acid soils</td><td>2–4</td></tr><tr><td>Beans &amp; pulses</td><td>2–3</td><td>2–3</td><td>10–15</td><td>5–8</td><td>4–6</td><td>2–4</td></tr><tr><td>Groundnut</td><td>2–3</td><td>2–3</td><td>10–15</td><td>5–8</td><td>—</td><td><b>4–8</b></td></tr><tr><td>Coffee &amp; tea</td><td>4–5</td><td>4–5</td><td>5–10 kg/plant</td><td>3–5 kg/plant</td><td><b>6–10</b></td><td>—</td></tr><tr><td>Sugarcane</td><td>2–3</td><td><b>4–5</b></td><td>20–25</td><td>10–12</td><td>acid soils</td><td>2–4</td></tr><tr><td>Vegetables &amp; fruits</td><td>3–4</td><td>3–4</td><td>15–20</td><td>8–10</td><td>4–6</td><td>2–4</td></tr></table>
+    <p class="src a">Typical Indian recommendations; East African rates to be confirmed with field trials and soil tests. Use Organic or Enriched Compost, not both. Dolomite on acid soils only (pH below 5.5–6).</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Product brochures">
+  <div class="shade full"></div>
+  <div class="inner stack" style="gap:30px">
+    <div class="stack" style="max-width:900px"><div class="eyebrow a">Leave-behind</div>
+    <h2><span class="mask"><span>Six product</span></span><span class="mask"><span class="gold">brochures</span></span></h2>
+    <p class="lead a">One A4 page per product with advantages, crop doses and typical analysis. Tap a page to read it. Print-ready PDFs come with this presentation.</p></div>
+    <div class="sheets a"><button data-sheet="biodap" aria-label="Open Bio DAP with PSB brochure"><img src="films/sheet-biodap.jpg" alt=""></button><button data-sheet="biopotash" aria-label="Open Bio Potash with KMB brochure"><img src="films/sheet-biopotash.jpg" alt=""></button><button data-sheet="compost" aria-label="Open Organic Compost brochure"><img src="films/sheet-compost.jpg" alt=""></button><button data-sheet="ecompost" aria-label="Open Enriched Compost Seaweed + Humic brochure"><img src="films/sheet-ecompost.jpg" alt=""></button><button data-sheet="dolomite" aria-label="Open Dolomite Granules brochure"><img src="films/sheet-dolomite.jpg" alt=""></button><button data-sheet="gypsum" aria-label="Open Gypsum Granules brochure"><img src="films/sheet-gypsum.jpg" alt=""></button></div>
+  </div>
+</section>
+
+<section class="slide close" data-title="Thank you">
+  <div class="photo" data-src="img/tz-hero.jpg"></div><div class="shade full"></div>
+  <div class="inner">
+    <img class="crest a" src="img/logo3d.png" alt="EMR Groups crest" style="width:150px">
+    <div class="eyebrow a">Nurturing nature. Enriching life.</div>
+    <h1><span class="mask"><span>Asante sana</span></span></h1>
+    <p class="lead a">Thank you. We look forward to growing together with the farmers and people of East Africa.</p>
+    <div class="flagline a"></div>
+    <div class="g2 a" style="gap:40px;text-align:left;align-items:start">
+      <div class="addr"><b style="color:var(--ivory)">EMR Groups · Raja Agro Industries</b><br>No. 280/2, Nabaard Road, Orathur Village,<br>Vikravandi Taluk, Villupuram District – 605 601,<br>Tamil Nadu, India</div>
+      <div class="addr"><b style="color:var(--ivory)">Nile Fertilizers Limited</b><br>East Africa partner<br>Contact details to be added</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<header class="topbar" style="top:auto;display:none"></header>
+<nav class="nav" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">&#8592;</button>
+  <div class="bar"><i id="prog"></i></div>
+  <span class="count" id="count">1 / 18</span>
+  <button id="next" aria-label="Next slide">&#8594;</button>
+</nav>
+
+<!-- catalogue -->
+<div id="cat" hidden role="dialog" aria-modal="true" aria-label="EMR Groups product catalogue">
+  <div class="head"><b>EMR Groups · Product Catalogue</b><button class="x" id="closeCat">Close ✕</button></div>
+  <div class="book" id="book">
+    <div class="side L" id="pL"></div>
+    <div class="side R" id="pR"></div>
+  </div>
+  <div class="catnav"><button id="cPrev" aria-label="Previous page">&#8592;</button><span id="cCount"></span><button id="cNext" aria-label="Next page">&#8594;</button></div>
+</div>
+
+<div id="labpop" hidden role="dialog" aria-modal="true" aria-label="How it is made">
+  <div class="head"><b id="lpTitle">How it is made</b><button class="x" id="lpClose">Close ✕</button></div>
+  <div class="howstage lpstage"><video id="lpVid" muted playsinline preload="auto"></video>
+    <div class="cap"><small id="lpN">Step 1 of 7</small><b id="lpT"></b><span id="lpD"></span></div>
+    <div class="lpbar"><i id="lpBar"></i></div>
+    <p class="lpcredit">Representative lab and plant footage (Pexels). Not filmed at an EMR facility.</p>
+  </div>
+  <div class="steps" id="lpSteps"></div>
+</div>
+<div id="how" hidden role="dialog" aria-modal="true" aria-label="How it works">
+  <div class="head"><b id="howTitle">How it works</b><button class="x" id="closeHow">Close ✕</button></div>
+  <div class="howstage"><canvas id="howCv"></canvas>
+    <div class="cap"><small id="capN"></small><b id="capT"></b><span id="capD"></span></div>
+  </div>
+  <div class="steps" id="howSteps"></div>
+</div>
+
+<div id="sheetpop" hidden role="dialog" aria-modal="true" aria-label="Product brochure"><div class="head"><b id="spT">Brochure</b><button class="x" id="spX">Close ✕</button></div><img id="spI" alt=""></div>
+<script>var FILMS={},SHEETS={"biodap": "films/sheet-biodap.jpg", "biopotash": "films/sheet-biopotash.jpg", "compost": "films/sheet-compost.jpg", "ecompost": "films/sheet-ecompost.jpg", "dolomite": "films/sheet-dolomite.jpg", "gypsum": "films/sheet-gypsum.jpg"};</script>
+<script>
+/* ---------- How it works: soil animations for all five products ---------- */
+(()=>{
+const CFG={
+ P:{title:'Bio DAP with PSB · How phosphate solubilising bacteria work',bact:true,bug:'94,214,140',agent:'PSB bacteria',act:'Organic acids + enzymes',ions:[['P','255,206,84']],avail:'Available phosphate',lock:'P',lockLbl:['Ca-P','Fe-P','Al-P'],gran:'Bio DAP',flower:'P',
+  steps:[
+   ['Apply Bio DAP','Granules are placed in the root zone at sowing. Each granule carries organic carbon, phosphorus and live PSB.'],
+   ['Phosphorus is locked','Much of the phosphorus in East African soils is fixed as insoluble calcium, iron and aluminium phosphates that roots cannot take up.'],
+   ['PSB release it','The bacteria multiply on the organic carbon and secrete organic acids and phosphatase enzymes that dissolve the locked phosphate into plant-available ions.'],
+   ['Roots absorb, crops grow','Roots take up the freed phosphate: stronger roots, earlier flowering and better grain and fruit set.']]},
+ K:{title:'Bio Potash with KMB · How potash mobilising bacteria work',bact:true,bug:'80,200,230',agent:'KMB bacteria',act:'Organic acids + polysaccharides',ions:[['K⁺','196,150,255']],avail:'Available potassium (K⁺)',lock:'K',lockLbl:['Mica','Feldspar','Illite'],gran:'Bio Potash',flower:'K',
+  steps:[
+   ['Apply Bio Potash','Molasses-derived granules supply 14.5% water-soluble potash at once, together with live KMB.'],
+   ['Potassium is locked','Soils hold large potassium reserves inside mica, feldspar and illite minerals, released too slowly for the crop.'],
+   ['KMB mobilise it','The bacteria secrete organic acids and polysaccharides that weather these minerals and free potassium ions into the soil water.'],
+   ['Roots absorb, crops grow','Roots take up the potassium: better water use, drought tolerance, grain filling and sugar and oil content.']]},
+ N:{title:'Azospirillum · How nitrogen-fixing bacteria feed the crop',bact:true,yellow:true,bug:'130,220,255',agent:'Azospirillum',act:'Nitrogenase enzyme',ions:[['N','130,220,255']],avail:'Plant-ready nitrogen',lock:'N',lockName:'Nitrogen gas in soil air',lockLbl:['N₂ air','N₂ air','N₂ air'],gran:'Azospirillum',flower:'K',
+  steps:[['Bacteria reach the roots','Seed or soil treatment places live Azospirillum right where the young roots grow.'],['Nitrogen is in the air','Soil air is nearly 80% nitrogen gas, but plants cannot use nitrogen in that form, so leaves turn pale.'],['Bacteria fix it','The bacteria use an enzyme called nitrogenase to turn nitrogen gas into a form the plant can use.'],['Roots absorb, crops turn green','The plant takes up the nitrogen: greener leaves, stronger stalks and bigger cobs and panicles.']]},
+ R:{title:'Rhizobium · How root nodules feed beans and pulses',bact:true,yellow:true,bug:'240,130,170',agent:'Rhizobium',act:'Nitrogenase in root nodules',ions:[['N','240,130,170']],avail:'Plant-ready nitrogen',lock:'N',lockName:'Nitrogen gas in soil air',lockLbl:['N₂ air','N₂ air','N₂ air'],gran:'Rhizobium',flower:'P',
+  steps:[['Coat the seed','Seeds are coated with Rhizobium just before sowing, so the bacteria meet the first roots.'],['Nitrogen is in the air','The soil air is full of nitrogen gas that the bean plant cannot use by itself.'],['Nodules fix it','Rhizobium enters the roots, forms pink nodules and turns air nitrogen into plant food.'],['Beans grow, soil gains','The crop grows green and podded, and leftover nitrogen stays in the soil for the next crop.']]},
+ A:{title:'Azotobacter · How free-living bacteria add nitrogen',bact:true,yellow:true,bug:'255,190,110',agent:'Azotobacter',act:'Nitrogenase enzyme',ions:[['N','255,190,110']],avail:'Plant-ready nitrogen',lock:'N',lockName:'Nitrogen gas in soil air',lockLbl:['N₂ air','N₂ air','N₂ air'],gran:'Azotobacter',flower:'P',
+  steps:[['Add to the soil','Azotobacter is mixed with manure and spread in the root zone, or used to dip seedlings.'],['Nitrogen is in the air','Plants are surrounded by nitrogen gas but cannot use it directly.'],['Bacteria fix it','Living freely in the soil, Azotobacter turns air nitrogen into plant food and releases growth hormones.'],['Roots absorb, crops grow','Seedlings start faster and the crop stays green and productive.']]},
+ PB:{title:'Phosphobacteria · How PSB free locked phosphorus',bact:true,bug:'94,214,140',agent:'Phosphobacteria',act:'Natural organic acids',ions:[['P','255,206,84']],avail:'Available phosphate',lock:'P',lockLbl:['Ca-P','Fe-P','Al-P'],gran:'PSB',flower:'P',
+  steps:[['Add to seed or soil','Phosphobacteria are applied with the seed or with manure in the root zone.'],['Phosphorus is locked','Much of the soil phosphorus is stuck to calcium, iron and aluminium where roots cannot reach it.'],['Bacteria release it','The bacteria give off natural acids that dissolve the locked phosphate.'],['Roots absorb, crops grow','Stronger roots, earlier flowering and better grain and fruit set.']]},
+ KB:{title:'Potash mobilising bacteria · How KMB free potassium',bact:true,bug:'196,150,255',agent:'KMB bacteria',act:'Natural acids',ions:[['K⁺','196,150,255']],avail:'Available potassium (K⁺)',lock:'K',lockLbl:['Mica','Feldspar','Illite'],gran:'KMB',flower:'K',
+  steps:[['Add to the soil','The bacteria are applied with manure or through drip irrigation near the roots.'],['Potassium is locked','Soils hold large potash reserves inside rock minerals, released far too slowly for the crop.'],['Bacteria free it','The bacteria slowly weather these minerals and release potassium into the soil water.'],['Roots absorb, crops grow','Better water use, drought tolerance and fuller, sweeter harvests.']]},
+ D:{title:'Dolomite granules · How acid soil is corrected',bact:false,ions:[['Ca²⁺','245,245,240'],['Mg²⁺','120,230,150']],avail:'Calcium and magnesium',act:'Carbonate neutralising acidity',lock:'D',lockLbl:['Al³⁺','H⁺','Al³⁺'],gran:'Dolomite',flower:'K',gauge:['Soil pH',4.8,6.3,1],
+  steps:[
+   ['Apply Dolomite','Granules are broadcast and mixed into the topsoil before planting, where they slowly dissolve.'],
+   ['Acid soil blocks growth','In acidic soils, free hydrogen and aluminium ions burn root tips and lock up phosphorus. Roots stay short.'],
+   ['Dolomite neutralises it','Carbonate from the dolomite neutralises the acidity while calcium and magnesium ions take their place. Soil pH rises.'],
+   ['Roots spread, crops recover','Roots grow deeper, take up Ca and Mg, and fertilizer phosphorus becomes available again.']]},
+ G:{title:'Gypsum granules · How calcium and sulphur rebuild the soil',bact:false,ions:[['Ca²⁺','245,245,240'],['SO₄','255,226,90']],avail:'Calcium and sulphate',act:'Calcium replacing sodium',lock:'G',lockLbl:['Na⁺','Na⁺','Na⁺'],gran:'Gypsum',flower:'P',gauge:['Water infiltration',12,85,0,'%'],
+  steps:[
+   ['Apply Gypsum','Granules are applied at sowing or at flowering, for example at groundnut pegging, and dissolve with rain or irrigation.'],
+   ['Sodium seals the soil','Excess sodium disperses clay so the soil crusts and seals. Water runs off and roots struggle.'],
+   ['Calcium replaces sodium','Calcium ions swap places with sodium on the clay, the clay binds into crumbs and the sodium washes below the root zone.'],
+   ['Water and sulphur reach roots','Water soaks in, and roots take up calcium and sulphate for pod filling, oil content and protein.']]},
+ C:{title:'CMS granules · How calcium, magnesium and sulphur feed the crop',bact:false,ions:[['Ca²⁺','245,245,240'],['Mg²⁺','120,230,150'],['S','255,226,90']],avail:'Ca, Mg and S',act:'Nutrients filling deficient soil',lock:'C',lockLbl:['Ca low','Mg low','S low'],gran:'CMS',flower:'K',gauge:['Leaf greenness',30,95,0,'%'],yellow:true,
+  steps:[
+   ['Apply CMS','Power Booster granules (Ca 15–17%, Mg 5–8%, S 10%) are applied at sowing or as a top dressing.'],
+   ['Hidden hunger','Soils low in secondary nutrients give pale, weak plants even when NPK is applied.'],
+   ['CMS refills the soil','The granules release calcium, magnesium and sulphate ions that restore the deficient zones around the roots.'],
+   ['Greener, stronger crops','Magnesium builds chlorophyll, calcium strengthens cell walls and sulphur builds protein: greener leaves and higher yield.']]}
+};
+CFG.O={title:'Organic Compost · How compost brings tired soil back to life',bact:true,bug:'176,224,120',agent:'Soil microbes and earthworm life',act:'Humus and microbial glue',ions:[['N','130,220,255'],['P','255,206,84'],['K⁺','196,150,255']],avail:'Slow-release N, P, K',lock:'O',lockName:'Tired, low-carbon soil',lockLbl:['Low carbon','Compacted','Dry'],gran:'Compost',flower:'P',
+ steps:[['Apply compost','Matured compost is spread and mixed into the topsoil 2 to 3 weeks before sowing.'],['Tired, low-carbon soil','Years of cropping burn off organic matter. The soil packs hard, dries fast and holds few nutrients.'],['Compost feeds soil life','Microbes and earthworms multiply on the organic matter, glue soil into crumbs and release N, P and K slowly.'],['Roots spread, crops grow','Crumbly soil holds water and air, roots go deeper and the crop is fed steadily all season.']]};
+CFG.E={title:'Enriched Compost · How seaweed gel and humic acid boost the roots',bact:true,bug:'120,230,170',agent:'Seaweed hormones + soil microbes',act:'Humic acid holding nutrients',ions:[['N','130,220,255'],['K⁺','196,150,255'],['Zn','120,230,200']],avail:'Nutrients held near roots',lock:'E',lockName:'Stress zone',lockLbl:['Heat stress','Weak roots','Salt stress'],gran:'Enriched',flower:'K',
+ steps:[['Apply Enriched Compost','Granules of compost with seaweed gel and humic acid go into the root zone at sowing or planting.'],['Crops under stress','Heat, drought and salinity slow root growth, and nutrients wash away from the roots.'],['Seaweed and humic act','Seaweed gives natural growth hormones and trace elements. Humic acid holds nutrients and water around the roots.'],['Faster roots, greener crop','A bigger white root mass takes up more food: greener leaves, more flowers and better fruit set.']]};
+
+const STEP_T=[0,5,10,18],LOOP=27;
+const cv=document.getElementById('howCv'),cx=cv.getContext('2d');let W=0,H=0,cfg=null,t=0,last=0,raf=0,paused=false,S=null;
+const R=(a,b)=>a+Math.random()*(b-a);
+const phaseOf=()=>t<STEP_T[1]?0:t<STEP_T[2]?1:t<STEP_T[3]?2:3;
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function buildRoots(scale){const segs=[],gy=H*.3;
+  function grow(x,y,a,len,w,depth){const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;segs.push({x1:x,y1:y,x2,y2,w,d:depth});
+    if(depth<4){const n=depth<1?3:2;for(let i=0;i<n;i++)grow(x2,y2,a+R(-.7,.7)+(i-(n-1)/2)*.5,len*R(.6,.8),w*.62,depth+1)}}
+  grow(W*.5,gy,Math.PI/2,H*.13*scale,7,0);grow(W*.5,gy+H*.03,Math.PI/2+.9,H*.11*scale,5,1);grow(W*.5,gy+H*.03,Math.PI/2-.9,H*.11*scale,5,1);return segs}
+function nearestRoot(x,y){let best=null,bd=1e9;for(const s of S.roots){const d=(s.x2-x)**2+(s.y2-y)**2;if(d<bd){bd=d;best=s}}return best}
+function reset(){const gy=H*.3;
+  S={roots:buildRoots(1),gran:[],bugs:[],acid:[],ions:[],pulses:[],fx:[],grow:.35,locks:[],uptake:0,fixed:0};
+  const gx=cfg.bact?[.36,.5,.64]:[.2,.34,.5,.66,.8];
+  for(const x of gx)S.gran.push({x:W*x+R(-10,10),y:-20-R(0,60),ty:gy+H*R(.05,.1),r:H*.022,spawned:0});
+  let tries=0;while(S.locks.length<18&&tries<800){tries++;const x=R(W*.06,W*.94),y=R(gy+H*.07,H*.74);if(Math.abs(x-W*.5)<W*.05&&y<H*.55)continue;
+    if(S.locks.some(l=>(l.x-x)**2+(l.y-y)**2<(H*.085)**2))continue;S.locks.push({x,y,r:H*R(.022,.034),prog:0,freed:false,lbl:cfg.lockLbl[S.locks.length%3],k:S.locks.length%3,rot:R(0,6)})}
+}
+function newIon(x,y){const k=Math.floor(Math.random()*cfg.ions.length);return{x,y,vx:R(-20,20),vy:R(-20,20),st:0,k}}
+function release(l){ // what happens when a locked particle is resolved
+  if(cfg.bact){for(let i=0;i<4;i++)S.ions.push(newIon(l.x+R(-6,6),l.y+R(-6,6)))}
+  else if(cfg.lock==='G'){for(let i=0;i<3;i++)S.fx.push({x:l.x+R(-8,8),y:l.y,vy:R(30,50),a:1,txt:'Na⁺'})}
+  else if(cfg.lock==='D'){for(let i=0;i<3;i++)S.fx.push({x:l.x+R(-8,8),y:l.y,vy:-R(20,35),a:1,txt:'H₂O'})}
+}
+function sim(dt){const gy=H*.3,phase=phaseOf();
+  for(const g of S.gran){if(t>.3)g.y+=(g.ty-g.y)*Math.min(1,dt*2.2);
+    if(t>2.2&&g.r>0){g.r=Math.max(0,g.r-dt*H*.0016);
+      if(cfg.bact){if(Math.random()<dt*9&&S.bugs.length<46)S.bugs.push({x:g.x+R(-8,8),y:g.y+R(-8,8),a:R(0,6.28),v:R(14,26),tgt:null,emit:0})}
+      else if(Math.random()<dt*6&&S.ions.length<70)S.ions.push(newIon(g.x+R(-6,6),g.y+R(-6,6)))}}
+  for(const b of S.bugs){
+    if(phase>=2&&(!b.tgt||b.tgt.freed)){const open=S.locks.filter(l=>!l.freed);b.tgt=open.length?open[Math.floor(Math.random()*open.length)]:null}
+    if(b.tgt&&phase>=2){const dx=b.tgt.x-b.x,dy=b.tgt.y-b.y,d=Math.hypot(dx,dy);const ta=Math.atan2(dy,dx);b.a+=((ta-b.a+Math.PI*3)%(Math.PI*2)-Math.PI)*dt*3;
+      if(d<b.tgt.r*2.2){b.v=6;b.emit+=dt;if(b.emit>.18){b.emit=0;S.acid.push({x:b.x,y:b.y,tx:b.tgt.x,ty:b.tgt.y,l:b.tgt,p:0})}}else b.v=40}
+    else{b.a+=R(-2,2)*dt*3;b.v=18}
+    b.x+=Math.cos(b.a)*b.v*dt;b.y+=Math.sin(b.a)*b.v*dt;if(b.y<gy+6){b.y=gy+6;b.a=Math.PI/2}if(b.y>H-6){b.y=H-6;b.a=-Math.PI/2}b.x=Math.max(6,Math.min(W-6,b.x))}
+  for(const a of S.acid){a.p+=dt*2.5;if(a.p>=1&&!a.done){a.done=true;const l=a.l;if(!l.freed){l.prog+=.11;if(l.prog>=1){l.freed=true;S.fixed++;release(l)}}}}
+  S.acid=S.acid.filter(a=>!a.done);
+  for(const o of S.ions){o.st+=dt;if(o.st<.8){o.x+=o.vx*dt;o.y+=o.vy*dt;continue}
+    if(!cfg.bact&&phase===2){ // mineral ions work on the problem zones
+      if(!o.tgt||o.tgt.freed){const open=S.locks.filter(l=>!l.freed);o.tgt=open.length&&Math.random()<.85?open[Math.floor(Math.random()*open.length)]:null;if(!o.tgt){o.x+=Math.sin(t*2+o.vx)*.3;continue}}
+      const dx=o.tgt.x-o.x,dy=o.tgt.y-o.y,d=Math.hypot(dx,dy);
+      if(d<o.tgt.r){const l=o.tgt;l.prog+=.2;o.gone=true;if(l.prog>=1&&!l.freed){l.freed=true;S.fixed++;release(l)}}else{o.x+=dx/d*Math.min(d,70*dt);o.y+=dy/d*Math.min(d,70*dt)}continue}
+    if(phase<3&&o.st<4){o.x+=Math.sin(t*2+o.vx)*.3;continue}
+    if(phase<3)continue;
+    if(!o.root)o.root=nearestRoot(o.x,o.y);const dx=o.root.x2-o.x,dy=o.root.y2-o.y,d=Math.hypot(dx,dy);
+    if(d<6){o.gone=true;S.pulses.push({seg:o.root,p:0,k:o.k});S.uptake++}else{o.x+=dx/d*Math.min(d,90*dt);o.y+=dy/d*Math.min(d,90*dt)}}
+  if(!cfg.bact&&phase===3&&S.locks.some(l=>!l.freed)){for(const l of S.locks)if(!l.freed){l.freed=true;l.prog=1;S.fixed++;release(l)}}
+  S.ions=S.ions.filter(o=>!o.gone);
+  for(const f of S.fx){f.y+=f.vy*dt;f.a-=dt*.45}S.fx=S.fx.filter(f=>f.a>0);
+  for(const p of S.pulses)p.p+=dt*1.6;S.pulses=S.pulses.filter(p=>p.p<1);
+  const target=.35+Math.min(1,S.uptake/(cfg.bact?50:40))*.65;S.grow+=(target-S.grow)*dt*1.5;
+}
+function drawPlant(gy){
+  const x=W*.5,h=H*.25*S.grow,top=gy-h,sway=Math.sin(t*1.2)*H*.006,health=Math.min(1,S.uptake/(cfg.bact?50:40));
+  cx.strokeStyle='#3f8f3a';cx.lineWidth=H*.012;cx.lineCap='round';cx.beginPath();cx.moveTo(x,gy);cx.quadraticCurveTo(x+sway,gy-h*.5,x+sway*2,top);cx.stroke();
+  const n=Math.round(2+S.grow*5);for(let i=1;i<=n;i++){const yy=gy-h*(i/(n+1)),side=i%2?1:-1,L=H*(.05+.035*S.grow)*(1-i/(n+3)*.4);
+    const hue=cfg.yellow?55+health*60:105+S.grow*15;cx.fillStyle=`hsl(${hue},${45+S.grow*25}%,${28+S.grow*12+(cfg.yellow?(1-health)*18:0)}%)`;
+    cx.beginPath();cx.ellipse(x+sway*(1-i/n)+side*L*.6,yy-L*.12,L*.62,L*.2,side*-.5,0,6.28);cx.fill()}
+  if(S.grow>.75){const k=(S.grow-.75)/.25;
+    if(cfg.flower==='P'){for(let i=0;i<5;i++){cx.fillStyle=`rgba(255,${200-i*10},80,${k})`;cx.beginPath();cx.arc(x+sway*2+Math.cos(i*1.26)*H*.014,top+Math.sin(i*1.26)*H*.014,H*.011*k,0,6.28);cx.fill()}cx.fillStyle=`rgba(255,240,180,${k})`;cx.beginPath();cx.arc(x+sway*2,top,H*.008,0,6.28);cx.fill()}
+    else{cx.fillStyle=`rgba(232,190,80,${k})`;cx.beginPath();cx.ellipse(x+sway*2,top-H*.015,H*.012*k,H*.03*k,0,0,6.28);cx.fill();cx.strokeStyle=`rgba(120,160,60,${k})`;cx.lineWidth=2;cx.beginPath();cx.moveTo(x+sway*2,top-H*.045*k);cx.lineTo(x+sway*2-H*.01,top-H*.065*k);cx.moveTo(x+sway*2,top-H*.045*k);cx.lineTo(x+sway*2+H*.01,top-H*.065*k);cx.stroke()}}
+}
+function drawLock(l,fade){cx.save();cx.translate(l.x,l.y);cx.rotate(l.rot);cx.globalAlpha=fade;
+  if(cfg.lock==='P'){cx.fillStyle='#8a8f96';for(let i=0;i<6;i++){cx.beginPath();cx.arc(Math.cos(i)*l.r*.45,Math.sin(i*1.7)*l.r*.4,l.r*.45,0,6.28);cx.fill()}}
+  else if(cfg.lock==='K'){for(let i=-2;i<=2;i++){cx.fillStyle=i%2?'#9b8f7a':'#b8ab92';cx.fillRect(-l.r,i*l.r*.22-l.r*.1,l.r*2,l.r*.2)}}
+  else if(cfg.lock==='D'){const g=cx.createRadialGradient(0,0,1,0,0,l.r*1.2);g.addColorStop(0,'rgba(255,90,70,.95)');g.addColorStop(1,'rgba(160,30,30,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,l.r*1.2,0,6.28);cx.fill()}
+  else if(cfg.lock==='G'){cx.fillStyle='#7d6a55';for(let i=0;i<7;i++){cx.save();cx.rotate(i*.9);cx.fillRect(-l.r*.9,-l.r*.08,l.r*1.8,l.r*.16);cx.restore()}}
+  else{cx.strokeStyle='rgba(240,220,150,.7)';cx.setLineDash([3,3]);cx.lineWidth=1.5;cx.beginPath();cx.arc(0,0,l.r,0,6.28);cx.stroke();cx.setLineDash([]);cx.fillStyle='rgba(200,180,120,.18)';cx.fill()}
+  cx.restore();cx.globalAlpha=1}
+function draw(){const gy=H*.3,phase=phaseOf();
+  let g=cx.createLinearGradient(0,0,0,gy);g.addColorStop(0,'#123a4a');g.addColorStop(1,'#e3b56a');cx.fillStyle=g;cx.fillRect(0,0,W,gy);
+  const sg=cx.createRadialGradient(W*.82,gy*.55,0,W*.82,gy*.55,gy);sg.addColorStop(0,'rgba(255,225,140,.9)');sg.addColorStop(.2,'rgba(255,200,110,.3)');sg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=sg;cx.fillRect(0,0,W,gy);
+  const tint=cfg.lock==='D'?`rgba(120,40,30,${.35*(1-Math.min(1,S.fixed/S.locks.length))})`:cfg.lock==='G'?`rgba(140,130,110,${.3*(1-Math.min(1,S.fixed/S.locks.length))})`:null;
+  g=cx.createLinearGradient(0,gy,0,H);g.addColorStop(0,'#5a3a22');g.addColorStop(.5,'#3e2716');g.addColorStop(1,'#24160c');cx.fillStyle=g;cx.fillRect(0,gy,W,H-gy);
+  if(tint){cx.fillStyle=tint;cx.fillRect(0,gy,W,H-gy)}
+  cx.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<220;i++){const sx=(i*137.5)%W,sy=gy+((i*71.3)%(H-gy));cx.beginPath();cx.arc(sx,sy,1+(i%3),0,6.28);cx.fill()}
+  cx.fillStyle='#2e5a22';cx.fillRect(0,gy-3,W,5);
+  drawPlant(gy);
+  const rootReach=cfg.lock==='D'?.55+.45*Math.min(1,S.fixed/S.locks.length):1;
+  for(const s of S.roots){if(cfg.lock==='D'&&(s.y2-gy)>(H-gy)*.55*rootReach*1.3)continue;cx.strokeStyle='rgba(236,214,170,.85)';cx.lineWidth=Math.max(1,s.w*(.6+S.grow*.5));cx.beginPath();cx.moveTo(s.x1,s.y1);cx.lineTo(s.x2,s.y2);cx.stroke()}
+  for(const p of S.pulses){const s=p.seg,k=1-p.p,c=cfg.ions[p.k||0][1];cx.fillStyle=`rgba(${c},${k})`;cx.shadowColor=`rgba(${c},1)`;cx.shadowBlur=14;cx.beginPath();cx.arc(s.x2+(W*.5-s.x2)*p.p,s.y2+(gy-s.y2)*p.p,3.5,0,6.28);cx.fill();cx.shadowBlur=0}
+  const fs=Math.max(10,H*.02);
+  for(const l of S.locks){if(l.freed&&l.prog>=1.6)continue;const fade=l.freed?Math.max(0,1-(l.prog-1)/.6):1;if(l.freed)l.prog+=.01;
+    drawLock(l,fade);
+    if(l.freed&&cfg.lock!=='P'&&cfg.lock!=='K'){cx.strokeStyle=`rgba(120,230,150,${fade})`;cx.lineWidth=2;cx.beginPath();cx.arc(l.x,l.y,l.r*1.35,0,6.28);cx.stroke()}
+    if(!l.freed){const pulse=phase===1?(.5+.5*Math.sin(t*5)):.25;cx.strokeStyle=`rgba(230,80,70,${pulse})`;cx.lineWidth=2;cx.setLineDash([4,4]);cx.beginPath();cx.arc(l.x,l.y,l.r*1.35,0,6.28);cx.stroke();cx.setLineDash([]);
+      if(l.prog>0){cx.strokeStyle=`rgba(${cfg.ions[0][1]},.9)`;cx.lineWidth=3;cx.beginPath();cx.arc(l.x,l.y,l.r*1.35,-1.57,-1.57+6.28*Math.min(1,l.prog));cx.stroke()}
+      if(phase>=1||cfg.lock==='D'||cfg.lock==='G'){cx.fillStyle='rgba(255,235,225,.9)';cx.font=`600 ${fs}px Manrope,sans-serif`;cx.textAlign='center';cx.fillText(l.lbl,l.x,cfg.lock==='D'||cfg.lock==='G'?l.y+fs*.35:l.y-l.r*1.6)}}}
+  for(const f of S.fx){cx.fillStyle=`rgba(255,235,225,${f.a*.8})`;cx.font=`600 ${fs*.9}px Manrope,sans-serif`;cx.textAlign='center';cx.fillText(f.txt,f.x,f.y)}
+  for(const gr of S.gran){if(gr.r<=0)continue;const gg=cx.createRadialGradient(gr.x-gr.r*.3,gr.y-gr.r*.3,1,gr.x,gr.y,gr.r);
+    const col=cfg.lock==='D'?['#efece2','#9d9886']:cfg.lock==='G'?['#ffffff','#b9b9b4']:cfg.lock==='C'?['#a98a62','#4a3520']:cfg.lock==='K'?['#6b4a2a','#140d08']:['#4a3a2a','#140d08'];
+    gg.addColorStop(0,col[0]);gg.addColorStop(1,col[1]);cx.fillStyle=gg;cx.beginPath();cx.arc(gr.x,gr.y,gr.r,0,6.28);cx.fill();
+    if(t<STEP_T[1]){cx.fillStyle='rgba(255,240,210,.9)';cx.font=`600 ${fs}px Manrope,sans-serif`;cx.textAlign='center';cx.fillText(cfg.gran,gr.x,gr.y-gr.r-8)}}
+  for(const a of S.acid){const x=a.x+(a.tx-a.x)*a.p,y=a.y+(a.ty-a.y)*a.p;cx.fillStyle='rgba(255,140,60,.9)';cx.beginPath();cx.arc(x,y,2,0,6.28);cx.fill()}
+  for(const b of S.bugs){cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);const L=H*.014,Wd=H*.0055;
+    cx.strokeStyle=`rgba(${cfg.bug},.6)`;cx.lineWidth=1;cx.beginPath();cx.moveTo(-L,0);for(let i=1;i<6;i++)cx.lineTo(-L-i*3,Math.sin(t*20+i+b.x)*2);cx.stroke();
+    cx.fillStyle=`rgba(${cfg.bug},.95)`;cx.shadowColor=`rgba(${cfg.bug},.8)`;cx.shadowBlur=8;cx.beginPath();cx.roundRect?cx.roundRect(-L,-Wd,L*2,Wd*2,Wd):cx.rect(-L,-Wd,L*2,Wd*2);cx.fill();cx.shadowBlur=0;cx.restore()}
+  for(const o of S.ions){const [lb,c]=cfg.ions[o.k];const rr=H*(lb.length>2?.014:.011);cx.fillStyle=`rgba(${c},1)`;cx.shadowColor=`rgba(${c},1)`;cx.shadowBlur=12;cx.beginPath();cx.arc(o.x,o.y,rr,0,6.28);cx.fill();cx.shadowBlur=0;
+    cx.fillStyle='#1a1208';cx.font=`700 ${Math.max(7,H*.0115)}px Manrope,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(lb,o.x,o.y+.5);cx.textBaseline='alphabetic'}
+  // legend
+  cx.font=`600 ${Math.max(10,H*.019)}px Manrope,sans-serif`;cx.textAlign='left';const lx=W*.02,ly=H*.06;
+  const leg=cfg.bact?[[`rgba(${cfg.bug},1)`,cfg.agent],['rgba(255,140,60,1)',cfg.act],[`rgba(${cfg.ions[0][1]},1)`,cfg.avail],['rgba(230,80,70,1)',cfg.lockName||'Locked nutrient']]
+    :[...cfg.ions.map(([l,c])=>[`rgba(${c},1)`,l+' ions']),['rgba(230,80,70,1)',cfg.lock==='D'?'Acid hotspot':cfg.lock==='G'?'Sodium-sealed clay':'Deficient zone']];
+  leg.forEach(([c,s],i)=>{cx.fillStyle=c;cx.beginPath();cx.arc(lx+6,ly+i*H*.04-4,5,0,6.28);cx.fill();cx.fillStyle='rgba(20,14,8,.85)';cx.fillText(s,lx+18,ly+i*H*.04)});
+  // gauge
+  if(cfg.gauge){const [lbl,a,b,dec,unit]=cfg.gauge,f=Math.min(1,S.fixed/S.locks.length)*.75+Math.min(1,S.uptake/40)*.25,v=a+(b-a)*f;
+    const gx=W*.74,gw=W*.22,gyy=H*.07;cx.fillStyle='rgba(10,24,18,.75)';cx.fillRect(gx-12,gyy-H*.045,gw+24,H*.11);
+    cx.fillStyle='rgba(244,239,226,.85)';cx.font=`600 ${Math.max(10,H*.018)}px Manrope,sans-serif`;cx.fillText(lbl,gx,gyy);
+    cx.textAlign='right';cx.font=`400 ${Math.max(14,H*.04)}px Marcellus,serif`;cx.fillStyle='#d9ac52';cx.fillText(v.toFixed(dec)+(unit||''),gx+gw,gyy+H*.005);cx.textAlign='left';
+    cx.fillStyle='rgba(255,255,255,.15)';cx.fillRect(gx,gyy+H*.025,gw,6);const gr=cx.createLinearGradient(gx,0,gx+gw,0);gr.addColorStop(0,'#c8402f');gr.addColorStop(1,'#2f9e63');cx.fillStyle=gr;cx.fillRect(gx,gyy+H*.025,gw*f,6)}
+  cx.fillStyle='rgba(255,255,255,.15)';cx.fillRect(0,H-3,W,3);cx.fillStyle='#d9ac52';cx.fillRect(0,H-3,W*(t/LOOP),3);
+}
+const capN=document.getElementById('capN'),capT=document.getElementById('capT'),capD=document.getElementById('capD'),stepsEl=document.getElementById('howSteps');let curStep=-1;
+function caption(){const ph=phaseOf();if(ph===curStep)return;curStep=ph;const [a,b]=cfg.steps[ph];capN.textContent=`Step ${ph+1} of 4`;capT.textContent=a;capD.textContent=b;
+  [...stepsEl.querySelectorAll('[data-s]')].forEach((x,i)=>x.classList.toggle('on',i===ph));
+  if(typeof gsap!=='undefined')gsap.fromTo([capT,capD],{opacity:0,y:14},{opacity:1,y:0,duration:.7,stagger:.08,ease:'power3.out'})}
+function jump(to){reset();t=0;curStep=-1;const dt=1/30;while(t<to){sim(dt);t+=dt}}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused){t+=dt;sim(dt);if(t>=LOOP)jump(0)}draw();caption();raf=requestAnimationFrame(loop)}
+const how=document.getElementById('how');
+function open(k){cfg=CFG[k];document.getElementById('howTitle').textContent=cfg.title;how.hidden=false;fit();
+  stepsEl.innerHTML='';cfg.steps.forEach((s,i)=>{const b=document.createElement('button');b.dataset.s=i;b.textContent=`${i+1}. ${s[0]}`;b.onclick=()=>{jump(STEP_T[i]+.01);paused=false;pp.textContent='❚❚ Pause'};stepsEl.appendChild(b)});
+  const pp=document.createElement('button');pp.className='pp';pp.textContent='❚❚ Pause';pp.onclick=()=>{paused=!paused;pp.textContent=paused?'▶ Play':'❚❚ Pause'};stepsEl.appendChild(pp);
+  paused=false;jump(0);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);document.getElementById('closeHow').focus();
+  if(typeof gsap!=='undefined')gsap.fromTo('.howstage',{scale:.9,opacity:0},{scale:1,opacity:1,duration:.8,ease:'expo.out'})}
+function close(){how.hidden=true;cancelAnimationFrame(raf)}
+document.querySelectorAll('[data-how]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.how)));
+document.getElementById('closeHow').onclick=close;
+addEventListener('keydown',e=>{if(!how.hidden&&e.key==='Escape'){e.stopImmediatePropagation();close()}},true);
+addEventListener('resize',()=>{if(!how.hidden){fit();jump(t)}});
+window.__howOpen=()=>!how.hidden;
+})();
+</script>
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG = typeof gsap!=='undefined';
+
+/* ---------- living farmland scene ---------- */
+const cv=document.getElementById('scene'), cx=cv.getContext('2d');
+let W,H,DPR,pollen=[],stalks=[],clouds=[],t0=performance.now();
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  pollen=Array.from({length:Math.round(W*H/16000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.25+.05,p:Math.random()*6.28}));
+  stalks=[];for(let i=0;i<Math.round(W/7);i++)stalks.push({x:Math.random()*W,h:Math.random()*.11+.08,p:Math.random()*6.28,c:Math.random()});
+  stalks.sort((a,b)=>a.h-b.h);
+  clouds=Array.from({length:7},()=>{const sc=.6+Math.random()*1.1,c=document.createElement('canvas');c.width=520*sc;c.height=200*sc;const k=c.getContext('2d');k.filter='blur('+(10*sc|0)+'px)';
+    for(let j=0;j<9;j++){const r=(26+Math.random()*34)*sc;k.fillStyle='rgba(255,252,246,'+(.5+Math.random()*.4)+')';k.beginPath();k.ellipse(c.width/2+(Math.random()-.5)*300*sc,c.height*.58-Math.random()*40*sc,r*1.6,r*.8,0,0,6.28);k.fill()}
+    return {img:c,x:Math.random()*W,y:H*(.05+Math.random()*.32),v:.004+Math.random()*.006,a:.45+Math.random()*.35}});}
+size();addEventListener('resize',size);
+function hill(y0,amp,freq,ph,col,t){cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=8){cx.lineTo(x,y0+Math.sin(x*freq+ph+t*.00004)*amp+Math.sin(x*freq*2.3+ph)*amp*.35)}cx.lineTo(W,H);cx.closePath();cx.fillStyle=col;cx.fill()}
+function walker(x,y,s,t,ph,load){ // silhouette farmer walking along the ridge
+  const k=Math.sin(t*.004+ph);cx.save();cx.translate(x,y);cx.scale(s,s);cx.fillStyle=cx.strokeStyle='rgba(4,12,8,.92)';cx.lineCap='round';
+  cx.lineWidth=3.2;cx.beginPath();cx.moveTo(0,-18);cx.lineTo(k*6,0);cx.moveTo(0,-18);cx.lineTo(-k*6,0);cx.stroke(); // legs
+  cx.lineWidth=5;cx.beginPath();cx.moveTo(0,-18);cx.lineTo(0,-36);cx.stroke(); // torso
+  cx.lineWidth=2.6;cx.beginPath();cx.moveTo(0,-33);cx.lineTo(-k*5,-22);cx.stroke();
+  cx.beginPath();cx.arc(0,-41,4.2,0,6.28);cx.fill();
+  if(load==='basket'){cx.beginPath();cx.ellipse(0,-47,7,2.6,0,0,6.28);cx.fill();cx.lineWidth=2.6;cx.beginPath();cx.moveTo(0,-33);cx.lineTo(5,-45);cx.stroke()}
+  else{cx.lineWidth=2;cx.beginPath();cx.moveTo(0,-33);cx.lineTo(7,-30);cx.lineTo(16,-48);cx.stroke();cx.beginPath();cx.moveTo(16,-48);cx.lineTo(22,-44);cx.stroke()}
+  cx.restore()}
+function draw(now){
+  const t=now-t0;
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2b74b8');g.addColorStop(.25,'#62a6dc');g.addColorStop(.44,'#bcd6e6');g.addColorStop(.55,'#f3c886');g.addColorStop(.62,'#eea65a');g.addColorStop(.7,'#3d5e26');g.addColorStop(1,'#12260f');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  const sx=W*.72,sy=H*.56;const sg=cx.createRadialGradient(sx,sy,0,sx,sy,H*.6);sg.addColorStop(0,'rgba(255,240,190,.95)');sg.addColorStop(.08,'rgba(255,210,120,.6)');sg.addColorStop(.4,'rgba(240,170,80,.14)');sg.addColorStop(1,'rgba(0,0,0,0)');
+  cx.fillStyle=sg;cx.fillRect(0,0,W,H);
+  // drifting clouds
+  for(const c of clouds){const x=((c.x+t*c.v)%(W+700))-350;cx.globalAlpha=c.a;cx.drawImage(c.img,x-c.img.width/2,c.y-c.img.height/2);cx.globalAlpha=1}
+  // distant mountain (Kilimanjaro-like silhouette)
+  cx.beginPath();cx.moveTo(W*.18,H*.62);cx.lineTo(W*.36,H*.47);cx.lineTo(W*.42,H*.455);cx.lineTo(W*.48,H*.47);cx.lineTo(W*.66,H*.62);cx.closePath();cx.fillStyle='rgba(70,95,120,.6)';cx.fill();
+  cx.beginPath();cx.moveTo(W*.355,H*.48);cx.lineTo(W*.42,H*.455);cx.lineTo(W*.485,H*.48);cx.lineTo(W*.45,H*.49);cx.lineTo(W*.42,H*.482);cx.lineTo(W*.39,H*.49);cx.closePath();cx.fillStyle='rgba(240,230,210,.35)';cx.fill();
+  hill(H*.62,10,.004,1,'#4a6b2c',t);
+  // walkers on ridge
+  const span=W+200, wx=((t*.018)%span)-100;
+  const ry=x=>H*.66+Math.sin(x*.003+2+t*.00004)*14+Math.sin(x*.0069+2)*4.9;
+  walker(wx,ry(wx),1.05,t,0,'hoe');walker(wx-34,ry(wx-34),.95,t,1.7,'basket');
+  hill(H*.66,14,.003,2,'#355322',t);
+  hill(H*.74,18,.0022,4,'#223a17',t);
+  // crop rows swaying
+  for(const s of stalks){const base=H*(.8+s.h*.6);const sway=Math.sin(t*.0012+s.p+s.x*.01)*6*(s.h*6);
+    cx.strokeStyle=`rgba(${30+s.c*40|0},${70+s.c*60|0},${30+s.c*20|0},.9)`;cx.lineWidth=1.4+s.h*6;cx.beginPath();cx.moveTo(s.x,H+4);cx.quadraticCurveTo(s.x+sway*.3,base,s.x+sway,base-H*s.h*.9);cx.stroke();
+    cx.fillStyle=`rgba(217,172,82,${.35+s.c*.4})`;cx.beginPath();cx.ellipse(s.x+sway,base-H*s.h*.9,1.6+s.h*8,4+s.h*16,sway*.03,0,6.28);cx.fill();}
+  // pollen
+  for(const p of pollen){p.y-=p.v;p.x+=Math.sin(t*.0006+p.p)*.3;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+    cx.fillStyle=`rgba(255,220,140,${.25+.35*Math.sin(t*.002+p.p)**2})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();}
+  if(!RM)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ---------- photos with graceful fallback ---------- */
+document.querySelectorAll('.photo[data-src]').forEach(el=>{const i=new Image();i.onload=()=>{el.style.backgroundImage=`url(${el.dataset.src})`;el.classList.add('ok')};i.src=el.dataset.src});
+document.querySelectorAll('.photo-bag').forEach(el=>{const i=new Image();i.onload=()=>{el.src=el.dataset.src;el.hidden=false;const fb=el.parentElement.querySelector('.fallback-bag');if(fb)fb.hidden=true};i.src=el.dataset.src});
+
+/* ---------- slides ---------- */
+const slides=[...document.querySelectorAll('.slide')];let cur=-1,busy=false;
+const prog=document.getElementById('prog'),count=document.getElementById('count'),chap=document.getElementById('chapter');
+function countUp(root){root.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,d=+(el.dataset.dec||0);
+  if(!hasG||RM){el.textContent=to.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return}
+  const o={v:0};gsap.to(o,{v:to,duration:2,delay:.5,ease:'power2.out',onUpdate:()=>el.textContent=o.v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})})})}
+function bars(root){root.querySelectorAll('.bars rect').forEach((r,i)=>{const h=+r.dataset.h;
+  if(!hasG||RM){r.setAttribute('height',h);r.setAttribute('y',250-h);return}
+  gsap.fromTo(r,{attr:{height:0,y:250}},{attr:{height:h,y:250-h},duration:1.4,delay:.5+i*.18,ease:'expo.out'})})}
+function go(n,dir=1){
+  n=Math.max(0,Math.min(slides.length-1,n));if(n===cur||busy)return;
+  const out=slides[cur],inn=slides[n];cur=n;busy=true;
+  inn.classList.add('active');inn.querySelector('.inner').scrollTop=0;
+  prog.style.width=((n+1)/slides.length*100)+'%';count.textContent=`${n+1} / ${slides.length}`;chap.textContent=inn.dataset.title;
+  try{history.replaceState(null,'','#s'+(n+1))}catch(e){}
+  const done=()=>{if(out&&out!==inn)out.classList.remove('active');busy=false};
+  countUp(inn);bars(inn);
+  document.dispatchEvent(new CustomEvent('slidechange',{detail:inn}));
+  if(!hasG||RM){done();return}
+  const tl=gsap.timeline({onComplete:done});
+  if(out){tl.to(out,{opacity:0,scale:1.04,filter:'blur(8px)',duration:.7,ease:'power2.in'},0)}
+  tl.fromTo(inn,{opacity:0,clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0%)',duration:1.1,ease:'expo.inOut'},out?.25:0);
+  tl.set(out||{}, {opacity:1,scale:1,filter:'none'});
+  const masks=inn.querySelectorAll('.mask>span'),as=inn.querySelectorAll('.a');
+  gsap.fromTo(masks,{yPercent:110},{yPercent:0,duration:1.1,stagger:.12,ease:'expo.out',delay:.55});
+  gsap.fromTo(as,{opacity:0,y:28},{opacity:1,y:0,duration:.9,stagger:.06,ease:'power3.out',delay:.75});
+  const bag=inn.querySelector('.bag:not([hidden]),.cssbag:not([hidden])');
+  if(bag){gsap.fromTo(bag,{y:80,rotate:-4,scale:.92},{y:0,rotate:0,scale:1,duration:1.6,ease:'expo.out',delay:.6});
+    gsap.to(bag,{y:-10,rotate:.8,duration:3.2,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.2})}
+}
+const next=()=>go(cur+1,1),prev=()=>go(cur-1,-1);
+window.goSlide=el=>{const i=slides.indexOf(el);if(i>=0)go(i,i>cur?1:-1)};
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+addEventListener('keydown',e=>{if(window.__howOpen&&window.__howOpen())return;if(e.target&&e.target.type==='range')return;if(!document.getElementById('cat').hidden){if(e.key==='Escape')closeCat();if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1);return}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  if(e.key==='Home')go(0,-1);if(e.key==='End')go(slides.length-1,1);if(e.key==='f'){document.documentElement.requestFullscreen?.().catch(()=>{})}});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(e.target&&e.target.type==='range'){tx=null;return}if(tx==null||!document.getElementById('cat').hidden||(window.__howOpen&&window.__howOpen()))return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)(dx<0?next:prev)();tx=null});
+const start=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]||'1',10)-1;go(isNaN(start)?0:start);
+
+/* ---------- catalogue flipbook ---------- */
+const N=14,pg=i=>`cat/p-${String(i+1).padStart(2,'0')}.jpg`;
+for(let i=0;i<N;i++){const im=new Image();im.src=pg(i)}
+const th=document.getElementById('thumbs');
+[1,2,3,4,5,6,7,8,9,10,11,12].forEach(i=>{const b=document.createElement('button');b.setAttribute('aria-label','Open catalogue at page '+(i+1));b.innerHTML=`<img src="${pg(i)}" alt="" loading="lazy">`;b.onclick=()=>openCat(i);th.appendChild(b)});
+const cat=document.getElementById('cat'),book=document.getElementById('book'),pL=document.getElementById('pL'),pR=document.getElementById('pR'),cc=document.getElementById('cCount');
+const single=()=>innerWidth<=900;
+let s=-1; // spread: left page index s, right page s+1 (s=-1: cover alone on right)
+function setSide(el,i){if(i<0||i>=N){el.classList.add('empty');el.style.backgroundImage=''}else{el.classList.remove('empty');el.style.backgroundImage=`url(${pg(i)})`}}
+function render(){if(single()){setSide(pR,s+1);cc.textContent=`Page ${s+2} of ${N}`;document.getElementById('cPrev').disabled=s<0;document.getElementById('cNext').disabled=s+2>=N;return}
+  setSide(pL,s);setSide(pR,s+1);cc.textContent=s<0?`Cover`:`Pages ${s+1}–${Math.min(s+2,N)} of ${N}`;
+  document.getElementById('cPrev').disabled=s<0;document.getElementById('cNext').disabled=s+2>=N}
+let flipping=false;
+function flip(d){
+  if(flipping)return;
+  if(single()){const ns=s+d;if(ns<-1||ns+1>=N)return;s=ns;
+    if(hasG&&!RM){flipping=true;gsap.fromTo(pR,{rotateY:d>0?-70:70,opacity:.2,transformOrigin:d>0?'0% 50%':'100% 50%'},{rotateY:0,opacity:1,duration:.7,ease:'power3.out',onComplete:()=>flipping=false})}
+    render();return}
+  const ns=s+2*d;if(ns<-1||ns>=N)return;
+  if(!hasG||RM){s=ns;render();return}
+  flipping=true;const leaf=document.createElement('div');leaf.className='leaf';
+  const f=document.createElement('div'),b=document.createElement('div');f.className='f';b.className='b';leaf.append(f,b);
+  if(d>0){leaf.style.left='50%';leaf.style.transformOrigin='0% 50%';f.style.backgroundImage=`url(${pg(s+1)})`;b.style.backgroundImage=s+2<N?`url(${pg(s+2)})`:'';
+    setSide(pR,s+3);book.appendChild(leaf);
+    gsap.to(leaf,{rotateY:-180,duration:1.1,ease:'power2.inOut',onUpdate(){leaf.style.setProperty('--sh',Math.sin(this.progress()*Math.PI))},onComplete:()=>{s=ns;render();leaf.remove();flipping=false}})}
+  else{leaf.style.left='0';leaf.style.transformOrigin='100% 50%';f.style.backgroundImage=`url(${pg(s)})`;b.style.backgroundImage=s-1>=0?`url(${pg(s-1)})`:'';
+    setSide(pL,s-2);book.appendChild(leaf);
+    gsap.to(leaf,{rotateY:180,duration:1.1,ease:'power2.inOut',onUpdate(){leaf.style.setProperty('--sh',Math.sin(this.progress()*Math.PI))},onComplete:()=>{s=ns;render();leaf.remove();flipping=false}})}
+}
+function openCat(page=0){
+  if(single())s=page-1;else s=page===0?-1:(page%2===1?page-1:page-2)+0; if(!single()&&page>0){s=page%2===0?page-1:page-1;if(s%2===0)s-=1}
+  render();cat.hidden=false;document.getElementById('closeCat').focus();
+  if(hasG&&!RM)gsap.fromTo(book,{scale:.6,rotateX:30,opacity:0},{scale:1,rotateX:0,opacity:1,duration:1,ease:'expo.out'})}
+function closeCat(){cat.hidden=true;document.getElementById('openCat').focus()}
+document.getElementById('openCat').onclick=()=>openCat(0);
+document.getElementById('closeCat').onclick=closeCat;
+document.getElementById('cNext').onclick=()=>flip(1);document.getElementById('cPrev').onclick=()=>flip(-1);
+cat.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+cat.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)flip(dx<0?1:-1);tx=null});
+addEventListener('resize',()=>{if(!cat.hidden)render()});
+})();
+</script>
+<script>
+/* ---------- films, product cards and brochures ---------- */
+(()=>{const NAMES={"biodap": "Bio DAP with PSB", "biopotash": "Bio Potash with KMB", "compost": "Organic Compost", "ecompost": "Enriched Compost Seaweed + Humic", "dolomite": "Dolomite Granules", "gypsum": "Gypsum Granules"};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>goSlide(document.getElementById('p-'+b.dataset.go))));
+document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>goSlide(document.getElementById('f-'+b.dataset.film))));
+const pop=document.getElementById('sheetpop'),spI=document.getElementById('spI');
+function openSheet(k){spI.src=SHEETS[k];document.getElementById('spT').textContent=NAMES[k]+' · brochure';pop.hidden=false;document.getElementById('spX').focus();
+  if(typeof gsap!=='undefined')gsap.fromTo(spI,{scale:.85,opacity:0,rotate:-2},{scale:1,opacity:1,rotate:0,duration:.8,ease:'expo.out'})}
+function closeSheet(){pop.hidden=true}
+document.querySelectorAll('[data-sheet]').forEach(b=>b.addEventListener('click',()=>openSheet(b.dataset.sheet)));
+document.getElementById('spX').onclick=closeSheet;pop.addEventListener('click',e=>{if(e.target===pop)closeSheet()});
+addEventListener('keydown',e=>{if(!pop.hidden){e.stopImmediatePropagation();if(e.key==='Escape')closeSheet()}},true);
+const films=[...document.querySelectorAll('.film')].map(sec=>{const w=sec.querySelector('.filmwrap'),v=w.querySelector('video'),bar=w.querySelector('.filmbar i'),btns=[...sec.querySelectorAll('.filmctl [data-t]')];
+  const ts=btns.map(b=>+b.dataset.t);
+  const load=()=>{if(!v.src)v.src=FILMS[v.dataset.src]||v.dataset.src};
+  const play=()=>{load();v.play().then(()=>w.classList.remove('paused')).catch(()=>w.classList.add('paused'))};
+  const pause=()=>{v.pause();w.classList.add('paused')};
+  w.querySelector('.play').onclick=play;v.onclick=()=>v.paused?play():pause();
+  v.addEventListener('timeupdate',()=>{if(!v.duration)return;bar.style.width=(v.currentTime/v.duration*100)+'%';let k=0;ts.forEach((t,i)=>{if(v.currentTime>=t-.05)k=i});btns.forEach((b,i)=>b.classList.toggle('on',i===k))});
+  v.addEventListener('ended',()=>{w.classList.add('paused')});
+  btns.forEach(b=>b.onclick=()=>{load();const go=()=>{v.currentTime=+b.dataset.t;play()};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true})});
+  return {sec,play,pause,v}});
+document.addEventListener('slidechange',e=>{films.forEach(f=>{if(f.sec===e.detail){f.v.currentTime=0;setTimeout(f.play,900)}else f.pause()})});
+const a=document.querySelector('.slide.active');films.forEach(f=>{if(f.sec===a)f.play()});
+})();
+</script>
+</html>
